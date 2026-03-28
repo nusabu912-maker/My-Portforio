@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hair Salon BLOOM｜渋谷の髪質改善プライベートサロン</title>
+  <meta name="description" content="渋谷駅徒歩3分・完全予約制のプライベートサロン Hair Salon BLOOM。髪質改善トリートメント専門。30〜50代女性に支持される上質なヘアサロンです。" />
+  <meta name="keywords" content="渋谷,美容院,ヘアサロン,髪質改善,完全予約制,プライベートサロン,渋谷区" />
+
+  <!-- OGP -->
+  <meta property="og:title" content="Hair Salon BLOOM｜渋谷の髪質改善プライベートサロン" />
+  <meta property="og:description" content="渋谷駅徒歩3分・完全予約制のプライベートサロン。あなたの"似合う"を、見つける場所。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hairsalon-bloom.example.com/" />
+  <meta property="og:image" content="https://placehold.co/1200x630/f5f0eb/8b7355?text=Hair+Salon+BLOOM" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Hair Salon BLOOM｜渋谷の髪質改善プライベートサロン" />
+  <meta name="twitter:description" content="渋谷駅徒歩3分・完全予約制のプライベートサロン。あなたの"似合う"を、見つける場所。" />
+  <meta name="twitter:image" content="https://placehold.co/1200x630/f5f0eb/8b7355?text=Hair+Salon+BLOOM" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            base:    '#f5f0eb',
+            accent:  '#8b7355',
+            'accent-dark': '#6b5840',
+            'accent-light': '#c4a882',
+            'text-main': '#3d2b1f',
+            'text-sub':  '#7a6855',
+          },
+          fontFamily: {
+            sans: ['"游ゴシック"', '"Yu Gothic"', 'YuGothic', '"Hiragino Kaku Gothic ProN"', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background-color: #f5f0eb; color: #3d2b1f; font-family: "游ゴシック", "Yu Gothic", YuGothic, "Hiragino Kaku Gothic ProN", sans-serif; font-weight: 500; }
+
+    /* ナビゲーション */
+    .nav-link { transition: color 0.2s; }
+    .nav-link:hover { color: #8b7355; }
+
+    /* ヒーロー */
+    .hero-overlay { background: linear-gradient(135deg, rgba(245,240,235,0.82) 0%, rgba(139,115,85,0.28) 100%); }
+
+    /* セクション見出し */
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 48px;
+      height: 2px;
+      background-color: #8b7355;
+      margin: 12px auto 0;
+    }
+
+    /* 悩みカード hover */
+    .trouble-card { transition: transform 0.25s, box-shadow 0.25s; }
+    .trouble-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(139,115,85,0.15); }
+
+    /* 理由セクション 交互レイアウト */
+    .reason-row:nth-child(even) { flex-direction: row-reverse; }
+
+    /* 料金バッジ */
+    .badge-popular {
+      background: linear-gradient(135deg, #8b7355, #c4a882);
+      color: #fff;
+      font-size: 0.65rem;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      white-space: nowrap;
+    }
+
+    /* 星評価 */
+    .star { color: #d4a843; }
+
+    /* CTA ボタン */
+    .btn-primary {
+      background: linear-gradient(135deg, #8b7355, #6b5840);
+      color: #fff;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-2px); }
+
+    .btn-line {
+      background: #06C755;
+      color: #fff;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .btn-line:hover { opacity: 0.88; transform: translateY(-2px); }
+
+    /* テーブル */
+    .menu-table tr:hover td { background-color: rgba(245,240,235,0.9); }
+
+    /* スクロールアニメーション */
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* Calendly ウィジェットラッパー */
+    .calendly-wrapper {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(139,115,85,0.18);
+      box-shadow: 0 4px 32px rgba(139,115,85,0.10);
+    }
+    .calendly-inline-widget {
+      width: 100%;
+    }
+    /* Calendly ローディング中のフォールバック表示 */
+    .calendly-fallback {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 200px;
+      color: #7a6855;
+      font-size: 0.875rem;
+    }
+    /* 区切り線 */
+    .divider-or {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #7a6855;
+    }
+    .divider-or::before,
+    .divider-or::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(139,115,85,0.25);
+    }
+  </style>
+</head>
+
+<body class="antialiased">
+
+  <!-- ===================== HEADER / NAV ===================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-base/90 backdrop-blur-sm border-b border-accent-light/30 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#" class="flex flex-col leading-tight">
+        <span class="text-xl font-bold tracking-widest text-accent-dark">BLOOM</span>
+        <span class="text-[10px] tracking-[0.2em] text-text-sub">HAIR SALON</span>
+      </a>
+      <!-- PC ナビ -->
+      <nav class="hidden md:flex items-center gap-6 text-sm text-text-sub">
+        <a href="#troubles" class="nav-link">お悩み</a>
+        <a href="#reasons"  class="nav-link">選ばれる理由</a>
+        <a href="#menu"     class="nav-link">メニュー</a>
+        <a href="#voice"    class="nav-link">お客様の声</a>
+        <a href="#stylist"  class="nav-link">スタイリスト</a>
+        <a href="#access"   class="nav-link">アクセス</a>
+        <a href="#booking" class="btn-primary text-xs px-4 py-2 rounded-full font-bold ml-2">
+          ご予約
+        </a>
+      </nav>
+      <!-- モバイル メニューボタン -->
+      <button id="menuBtn" class="md:hidden text-accent p-2" aria-label="メニューを開く">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+    <!-- モバイル ドロワー -->
+    <div id="mobileMenu" class="hidden md:hidden bg-base border-t border-accent-light/30 px-4 pb-4">
+      <nav class="flex flex-col gap-3 pt-3 text-sm text-text-sub">
+        <a href="#troubles" class="nav-link py-1 border-b border-accent-light/20">お悩み</a>
+        <a href="#reasons"  class="nav-link py-1 border-b border-accent-light/20">選ばれる理由</a>
+        <a href="#menu"     class="nav-link py-1 border-b border-accent-light/20">メニュー</a>
+        <a href="#voice"    class="nav-link py-1 border-b border-accent-light/20">お客様の声</a>
+        <a href="#stylist"  class="nav-link py-1 border-b border-accent-light/20">スタイリスト</a>
+        <a href="#access"   class="nav-link py-1 border-b border-accent-light/20">アクセス</a>
+        <a href="#booking"  class="btn-primary text-center py-2 rounded-full font-bold mt-2">ご予約</a>
+      </nav>
+    </div>
+  </header>
+
+
+  <!-- ===================== 1. HERO ===================== -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
+    <!-- 背景画像 -->
+    <img
+      src="https://placehold.co/1600x900/d6ccc2/8b7355?text=Hair+Salon+BLOOM"
+      alt="Hair Salon BLOOMのサロン内装"
+      class="absolute inset-0 w-full h-full object-cover"
+    />
+    <!-- オーバーレイ -->
+    <div class="hero-overlay absolute inset-0"></div>
+
+    <!-- コンテンツ -->
+    <div class="relative z-10 text-center px-6 max-w-3xl mx-auto">
+      <p class="text-xs md:text-sm tracking-[0.3em] text-accent mb-4 uppercase">Hair Salon BLOOM</p>
+      <h1 class="text-3xl md:text-5xl lg:text-6xl font-bold text-text-main leading-tight mb-6">
+        あなたの<span class="text-accent">"似合う"</span>を、<br class="hidden sm:block"/>見つける場所
+      </h1>
+      <p class="text-sm md:text-base text-text-sub mb-10 tracking-wide">
+        渋谷駅徒歩3分・完全予約制のプライベートサロン
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a
+          href="tel:0312345678"
+          class="btn-primary inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-base font-bold shadow-lg"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+          </svg>
+          03-1234-5678
+        </a>
+        <a
+          href="#menu"
+          class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-base font-bold border-2 border-accent text-accent hover:bg-accent hover:text-white transition-colors"
+        >
+          メニューを見る
+        </a>
+      </div>
+      <!-- スクロール促し -->
+      <div class="mt-16 animate-bounce">
+        <svg class="w-6 h-6 mx-auto text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== 2. お悩み ===================== -->
+  <section id="troubles" class="py-20 md:py-28 bg-white">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-14 fade-in">
+        <p class="text-xs tracking-[0.3em] text-accent mb-2 uppercase">Troubles</p>
+        <h2 class="text-2xl md:text-3xl font-bold text-text-main section-title">
+          こんなお悩みありませんか？
+        </h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- 悩み1 -->
+        <div class="trouble-card bg-base rounded-2xl p-8 text-center shadow-sm fade-in">
+          <div class="w-16 h-16 mx-auto mb-5 flex items-center justify-center bg-accent/10 rounded-full">
+            <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-text-main mb-3">髪のパサつきが気になる</h3>
+          <p class="text-sm text-text-sub leading-relaxed">
+            カラーやパーマのくり返しで、髪がゴワゴワ・パサパサに。トリートメントしてもすぐ元に戻ってしまう…
+          </p>
+        </div>
+
+        <!-- 悩み2 -->
+        <div class="trouble-card bg-base rounded-2xl p-8 text-center shadow-sm fade-in">
+          <div class="w-16 h-16 mx-auto mb-5 flex items-center justify-center bg-accent/10 rounded-full">
+            <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M15 12a3 3 0 11-6 0 3 3 0 016 0zm-9 0a9 9 0 1118 0A9 9 0 016 12z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M12 8v4m0 4h.01"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-text-main mb-3">白髪が目立ってきた</h3>
+          <p class="text-sm text-text-sub leading-relaxed">
+            生え際や分け目の白髪が気になりはじめた。でも毎回のカラーで髪がさらに傷んでしまうのが心配…
+          </p>
+        </div>
+
+        <!-- 悩み3 -->
+        <div class="trouble-card bg-base rounded-2xl p-8 text-center shadow-sm fade-in">
+          <div class="w-16 h-16 mx-auto mb-5 flex items-center justify-center bg-accent/10 rounded-full">
+            <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-text-main mb-3">スタイリングが決まらない</h3>
+          <p class="text-sm text-text-sub leading-relaxed">
+            サロンで仕上げてもらうと綺麗なのに、家でやるとなぜかまとまらない。毎朝のスタイリングが憂鬱…
+          </p>
+        </div>
+
+      </div>
+
+      <!-- 解決メッセージ -->
+      <div class="mt-12 text-center fade-in">
+        <div class="inline-block bg-accent/10 border border-accent/20 rounded-2xl px-8 py-6 max-w-xl">
+          <p class="text-base md:text-lg font-bold text-accent-dark leading-relaxed">
+            BLOOMでは、そのお悩みをひとつひとつ丁寧にヒアリングし、<br class="hidden sm:block"/>
+            あなた専用のケアプランをご提案します。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== 3. 選ばれる3つの理由 ===================== -->
+  <section id="reasons" class="py-20 md:py-28 bg-base">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-14 fade-in">
+        <p class="text-xs tracking-[0.3em] text-accent mb-2 uppercase">Why Choose Us</p>
+        <h2 class="text-2xl md:text-3xl font-bold text-text-main section-title">
+          当サロンが選ばれる3つの理由
+        </h2>
+      </div>
+
+      <div class="flex flex-col gap-16">
+
+        <!-- 理由1 -->
+        <div class="reason-row flex flex-col md:flex-row items-center gap-8 md:gap-12 fade-in">
+          <div class="md:w-1/2">
+            <img
+              src="https://placehold.co/600x400/e8ddd4/8b7355?text=Private+Salon"
+              alt="完全個室のプライベートサロン"
+              class="w-full rounded-2xl shadow-md object-cover aspect-[3/2]"
+            />
+          </div>
+          <div class="md:w-1/2">
+            <p class="text-4xl font-bold text-accent/20 mb-2 leading-none">01</p>
+            <h3 class="text-xl md:text-2xl font-bold text-text-main mb-4">完全個室のプライベートサロン</h3>
+            <p class="text-sm md:text-base text-text-sub leading-relaxed">
+              他のお客様と顔を合わせない完全個室制を採用。周りの目を気にせず、ゆったりとした贅沢な時間をお過ごしいただけます。忙しい日常から離れ、自分だけの特別なひとときを。
+            </p>
+          </div>
+        </div>
+
+        <!-- 理由2 -->
+        <div class="reason-row flex flex-col md:flex-row items-center gap-8 md:gap-12 fade-in">
+          <div class="md:w-1/2">
+            <img
+              src="https://placehold.co/600x400/ddd4cc/8b7355?text=Hair+Treatment"
+              alt="髪質改善トリートメント"
+              class="w-full rounded-2xl shadow-md object-cover aspect-[3/2]"
+            />
+          </div>
+          <div class="md:w-1/2">
+            <p class="text-4xl font-bold text-accent/20 mb-2 leading-none">02</p>
+            <h3 class="text-xl md:text-2xl font-bold text-text-main mb-4">髪質改善トリートメント専門技術</h3>
+            <p class="text-sm md:text-base text-text-sub leading-relaxed">
+              サロン専売品と独自の技術で、ダメージを補修しながら本来の美しさを引き出す髪質改善トリートメントを提供。一度体験すれば、その違いを実感していただけます。
+            </p>
+          </div>
+        </div>
+
+        <!-- 理由3 -->
+        <div class="reason-row flex flex-col md:flex-row items-center gap-8 md:gap-12 fade-in">
+          <div class="md:w-1/2">
+            <img
+              src="https://placehold.co/600x400/ece5dd/8b7355?text=Consultation"
+              alt="丁寧なカウンセリング"
+              class="w-full rounded-2xl shadow-md object-cover aspect-[3/2]"
+            />
+          </div>
+          <div class="md:w-1/2">
+            <p class="text-4xl font-bold text-accent/20 mb-2 leading-none">03</p>
+            <h3 class="text-xl md:text-2xl font-bold text-text-main mb-4">徹底した丁寧なカウンセリング</h3>
+            <p class="text-sm md:text-base text-text-sub leading-relaxed">
+              施術前に必ず20分以上のカウンセリングを実施。髪の状態・生活習慣・理想のスタイルを細かくヒアリングし、その方だけに合った施術プランをご提案します。
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== 4. メニュー・料金 ===================== -->
+  <section id="menu" class="py-20 md:py-28 bg-white">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="text-center mb-14 fade-in">
+        <p class="text-xs tracking-[0.3em] text-accent mb-2 uppercase">Menu &amp; Price</p>
+        <h2 class="text-2xl md:text-3xl font-bold text-text-main section-title">
+          メニュー・料金表
+        </h2>
+        <p class="mt-6 text-sm text-text-sub">表示価格はすべて税込です</p>
+      </div>
+
+      <!-- テーブル（PC） -->
+      <div class="hidden md:block fade-in overflow-hidden rounded-2xl shadow-md border border-accent-light/20">
+        <table class="menu-table w-full text-sm">
+          <thead>
+            <tr class="bg-accent text-white">
+              <th class="text-left px-6 py-4 font-bold">メニュー</th>
+              <th class="text-left px-6 py-4 font-bold">内容</th>
+              <th class="text-right px-6 py-4 font-bold">料金</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-accent-light/20">
+            <tr>
+              <td class="px-6 py-4 font-bold text-text-main">カット</td>
+              <td class="px-6 py-4 text-text-sub">シャンプー・ブロー込み。丁寧なカウンセリング付き</td>
+              <td class="px-6 py-4 text-right font-bold text-accent-dark">¥6,600</td>
+            </tr>
+            <tr class="bg-accent/5">
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-2 font-bold text-text-main">
+                  カット＋カラー
+                  <span class="badge-popular">人気No.1</span>
+                </div>
+              </td>
+              <td class="px-6 py-4 text-text-sub">白髪染め・おしゃれ染め対応。頭皮に優しい低刺激カラー使用</td>
+              <td class="px-6 py-4 text-right font-bold text-accent-dark">¥13,200</td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 font-bold text-text-main">カラーのみ</td>
+              <td class="px-6 py-4 text-text-sub">リタッチ～全体カラー。ダメージレスな処方</td>
+              <td class="px-6 py-4 text-right font-bold text-accent-dark">¥8,800</td>
+            </tr>
+            <tr class="bg-accent/5">
+              <td class="px-6 py-4 font-bold text-text-main">髪質改善トリートメント</td>
+              <td class="px-6 py-4 text-text-sub">当サロン自慢のメインメニュー。約90分の集中ケア</td>
+              <td class="px-6 py-4 text-right font-bold text-accent-dark">¥16,500</td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 font-bold text-text-main">カット＋髪質改善トリートメント</td>
+              <td class="px-6 py-4 text-text-sub">セットでお得。約120分の贅沢コース</td>
+              <td class="px-6 py-4 text-right font-bold text-accent-dark">¥20,900</td>
+            </tr>
+            <tr class="bg-accent/5">
+              <td class="px-6 py-4 font-bold text-text-main">ヘッドスパ</td>
+              <td class="px-6 py-4 text-text-sub">頭皮クレンジング＋マッサージ 60分</td>
+              <td class="px-6 py-4 text-right font-bold text-accent-dark">¥8,800</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- カード（スマホ） -->
+      <div class="md:hidden flex flex-col gap-4 fade-in">
+
+        <div class="bg-base rounded-xl p-5 shadow-sm border border-accent-light/20">
+          <div class="flex justify-between items-start">
+            <p class="font-bold text-text-main">カット</p>
+            <p class="font-bold text-accent-dark">¥6,600</p>
+          </div>
+          <p class="text-xs text-text-sub mt-1">シャンプー・ブロー込み。丁寧なカウンセリング付き</p>
+        </div>
+
+        <div class="bg-accent/5 rounded-xl p-5 shadow-sm border border-accent/20">
+          <div class="flex justify-between items-start gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <p class="font-bold text-text-main">カット＋カラー</p>
+              <span class="badge-popular">人気No.1</span>
+            </div>
+            <p class="font-bold text-accent-dark whitespace-nowrap">¥13,200</p>
+          </div>
+          <p class="text-xs text-text-sub mt-1">白髪染め・おしゃれ染め対応。頭皮に優しい低刺激カラー使用</p>
+        </div>
+
+        <div class="bg-base rounded-xl p-5 shadow-sm border border-accent-light/20">
+          <div class="flex justify-between items-start">
+            <p class="font-bold text-text-main">カラーのみ</p>
+            <p class="font-bold text-accent-dark">¥8,800</p>
+          </div>
+          <p class="text-xs text-text-sub mt-1">リタッチ～全体カラー。ダメージレスな処方</p>
+        </div>
+
+        <div class="bg-accent/5 rounded-xl p-5 shadow-sm border border-accent/20">
+          <div class="flex justify-between items-start">
+            <p class="font-bold text-text-main">髪質改善トリートメント</p>
+            <p class="font-bold text-accent-dark">¥16,500</p>
+          </div>
+          <p class="text-xs text-text-sub mt-1">当サロン自慢のメインメニュー。約90分の集中ケア</p>
+        </div>
+
+        <div class="bg-base rounded-xl p-5 shadow-sm border border-accent-light/20">
+          <div class="flex justify-between items-start">
+            <p class="font-bold text-text-main">カット＋髪質改善トリートメント</p>
+            <p class="font-bold text-accent-dark">¥20,900</p>
+          </div>
+          <p class="text-xs text-text-sub mt-1">セットでお得。約120分の贅沢コース</p>
+        </div>
+
+        <div class="bg-base rounded-xl p-5 shadow-sm border border-accent-light/20">
+          <div class="flex justify-between items-start">
+            <p class="font-bold text-text-main">ヘッドスパ</p>
+            <p class="font-bold text-accent-dark">¥8,800</p>
+          </div>
+          <p class="text-xs text-text-sub mt-1">頭皮クレンジング＋マッサージ 60分</p>
+        </div>
+
+      </div>
+
+      <p class="mt-6 text-xs text-text-sub text-center fade-in">
+        ※ 髪の長さ・状態によって料金が異なる場合があります。詳しくはお問い合わせください。
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ===================== 5. お客様の声 ===================== -->
+  <section id="voice" class="py-20 md:py-28 bg-base">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-14 fade-in">
+        <p class="text-xs tracking-[0.3em] text-accent mb-2 uppercase">Voice</p>
+        <h2 class="text-2xl md:text-3xl font-bold text-text-main section-title">
+          お客様の声
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- 声1 -->
+        <div class="bg-white rounded-2xl p-7 shadow-sm fade-in flex flex-col">
+          <div class="flex gap-0.5 mb-4">
+            <span class="star text-xl">★</span>
+            <span class="star text-xl">★</span>
+            <span class="star text-xl">★</span>
+            <span class="star text-xl">★</span>
+            <span class="star text-xl">★</span>
+          </div>
+          <p class="text-sm text-text-sub leading-relaxed flex-1">
+            「髪質改善トリートメントを受けてから、毎朝のスタイリングが楽になりました！サロンを出るときのツヤ感が本当に別物。担当の方が髪の状態を細かく見てくれて安心感がありました。」
+          </p>
+          <div class="mt-5 pt-4 border-t border-accent-light/30 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center text-accent font-bold text-sm flex-shrink-0">M</div>
+            <div>
+              <p class="text-xs font-bold text-text-main">M.K さん</p>
+              <p class="text-xs text-text-sub">40代・会社員</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 声2 -->
+        <div class="bg-white rounded-2xl p-7 shadow-sm fade-in flex flex-col">
+          <div class="flex gap-0.5 mb-4">
+            <span class="star text-xl">★</span>
+            <span class="star text-xl">★</span>
+            <span class="star text-xl">★</span>
+            <span class="star text-xl">★</span>
+            <span class="star text-xl">★</span>
+          </div>
+          <p class="text-sm text-text-sub leading-relaxed flex-1">
+            「完全個室なので、子育て中の自分には本当に嬉しい。他のお客様に気を遣わず、久しぶりに自分だけの時間を過ごせました。白髪カラーも自然で若々しく仕上げてもらえて大満足です。」
+          </p>
+          <div class="mt-5 pt-4 border-t border-accent-light/30 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center text-accent font-bold text-sm flex-shrink-0">Y</div>
+            <div>
+              <p class="text-xs font-bold text-text-main">Y.T さん</p>
+              <p class="text-xs text-text-sub">45代・主婦</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 声3 -->
+        <div class="bg-white rounded-2xl p-7 shadow-sm fade-in flex flex-col">
+          <div class="flex gap-0.5 mb-4">
+            <span class="star text-xl">★</span>
+            <span class="star text-xl">★</span>
+            <span class="star text-xl">★</span>
+            <span class="star text-xl">★</span>
+            <span class="star text-xl">★</span>
+          </div>
+          <p class="text-sm text-text-sub leading-relaxed flex-1">
+            「カウンセリングがとても丁寧で、悩みをしっかり聞いてもらえました。カラーとトリートメントを組み合わせてもらったら、今まで諦めていたカラーが楽しめるように。リピート決定です！」
+          </p>
+          <div class="mt-5 pt-4 border-t border-accent-light/30 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center text-accent font-bold text-sm flex-shrink-0">A</div>
+            <div>
+              <p class="text-xs font-bold text-text-main">A.N さん</p>
+              <p class="text-xs text-text-sub">35代・フリーランス</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== 6. スタイリスト紹介 ===================== -->
+  <section id="stylist" class="py-20 md:py-28 bg-white">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-14 fade-in">
+        <p class="text-xs tracking-[0.3em] text-accent mb-2 uppercase">Stylist</p>
+        <h2 class="text-2xl md:text-3xl font-bold text-text-main section-title">
+          スタイリスト紹介
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+
+        <!-- スタイリスト1 -->
+        <div class="fade-in flex flex-col sm:flex-row gap-6 items-start">
+          <img
+            src="https://placehold.co/200x240/e8ddd4/8b7355?text=Stylist"
+            alt="オーナースタイリスト 山田 彩子"
+            class="w-32 h-40 sm:w-40 sm:h-48 object-cover rounded-xl shadow-md flex-shrink-0 mx-auto sm:mx-0"
+          />
+          <div>
+            <p class="text-xs tracking-widest text-accent mb-1 uppercase">Owner Stylist</p>
+            <h3 class="text-xl font-bold text-text-main mb-2">山田 彩子</h3>
+            <div class="flex flex-wrap gap-2 mb-3">
+              <span class="text-xs bg-accent/10 text-accent px-2 py-0.5 rounded-full">髪質改善</span>
+              <span class="text-xs bg-accent/10 text-accent px-2 py-0.5 rounded-full">カラーリング</span>
+              <span class="text-xs bg-accent/10 text-accent px-2 py-0.5 rounded-full">カウンセリング</span>
+            </div>
+            <p class="text-sm text-text-sub leading-relaxed">
+              都内有名サロンで15年のキャリアを積んだ後、独立してBLOOMをオープン。「一人ひとりの髪と向き合う」をモットーに、髪質改善のスペシャリストとして活動。日本ヘアサロン協会認定技術者。
+            </p>
+          </div>
+        </div>
+
+        <!-- スタイリスト2 -->
+        <div class="fade-in flex flex-col sm:flex-row gap-6 items-start">
+          <img
+            src="https://placehold.co/200x240/ddd4cc/8b7355?text=Stylist"
+            alt="スタイリスト 鈴木 まゆ"
+            class="w-32 h-40 sm:w-40 sm:h-48 object-cover rounded-xl shadow-md flex-shrink-0 mx-auto sm:mx-0"
+          />
+          <div>
+            <p class="text-xs tracking-widest text-accent mb-1 uppercase">Stylist</p>
+            <h3 class="text-xl font-bold text-text-main mb-2">鈴木 まゆ</h3>
+            <div class="flex flex-wrap gap-2 mb-3">
+              <span class="text-xs bg-accent/10 text-accent px-2 py-0.5 rounded-full">ヘッドスパ</span>
+              <span class="text-xs bg-accent/10 text-accent px-2 py-0.5 rounded-full">スタイリング</span>
+              <span class="text-xs bg-accent/10 text-accent px-2 py-0.5 rounded-full">白髪染め</span>
+            </div>
+            <p class="text-sm text-text-sub leading-relaxed">
+              美容専門学校卒業後、渋谷エリアのサロンで10年修行。ヘッドスパの資格取得後はリラクゼーションと美容を融合したアプローチを得意とする。お客様一人ひとりのライフスタイルに寄り添うスタイル提案が好評。
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== 7. 店舗情報・アクセス ===================== -->
+  <section id="access" class="py-20 md:py-28 bg-base">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-14 fade-in">
+        <p class="text-xs tracking-[0.3em] text-accent mb-2 uppercase">Access</p>
+        <h2 class="text-2xl md:text-3xl font-bold text-text-main section-title">
+          店舗情報・アクセス
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+
+        <!-- 店舗情報 -->
+        <div class="fade-in bg-white rounded-2xl p-8 shadow-sm">
+          <h3 class="text-lg font-bold text-text-main mb-6 pb-3 border-b border-accent-light/30">店舗情報</h3>
+          <dl class="space-y-4 text-sm">
+            <div class="flex gap-4">
+              <dt class="w-20 flex-shrink-0 text-accent font-bold">店名</dt>
+              <dd class="text-text-main">Hair Salon BLOOM</dd>
+            </div>
+            <div class="flex gap-4">
+              <dt class="w-20 flex-shrink-0 text-accent font-bold">住所</dt>
+              <dd class="text-text-main">〒150-0002<br/>東京都渋谷区渋谷1丁目○○番地<br/>○○ビル 3F</dd>
+            </div>
+            <div class="flex gap-4">
+              <dt class="w-20 flex-shrink-0 text-accent font-bold">アクセス</dt>
+              <dd class="text-text-main">渋谷駅 B5出口より徒歩3分</dd>
+            </div>
+            <div class="flex gap-4">
+              <dt class="w-20 flex-shrink-0 text-accent font-bold">電話</dt>
+              <dd><a href="tel:0312345678" class="text-accent font-bold hover:underline">03-1234-5678</a></dd>
+            </div>
+            <div class="flex gap-4">
+              <dt class="w-20 flex-shrink-0 text-accent font-bold">営業時間</dt>
+              <dd class="text-text-main">
+                平日：10:00 〜 20:00<br/>
+                土日祝：9:00 〜 19:00
+              </dd>
+            </div>
+            <div class="flex gap-4">
+              <dt class="w-20 flex-shrink-0 text-accent font-bold">定休日</dt>
+              <dd class="text-text-main">毎週火曜日・第3月曜日</dd>
+            </div>
+            <div class="flex gap-4">
+              <dt class="w-20 flex-shrink-0 text-accent font-bold">予約</dt>
+              <dd class="text-text-main">完全予約制（当日予約可）</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- 地図エリア -->
+        <div class="fade-in flex flex-col gap-4">
+          <!-- 地図プレースホルダー -->
+          <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-accent-light/20">
+            <img
+              src="https://placehold.co/600x360/e8e0d8/8b7355?text=MAP+%7C+渋谷駅徒歩3分"
+              alt="地図 渋谷駅徒歩3分"
+              class="w-full object-cover aspect-[5/3]"
+            />
+            <div class="p-4 text-center">
+              <p class="text-xs text-text-sub">渋谷駅 B5出口より徒歩3分</p>
+              <a
+                href="https://maps.google.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-block mt-2 text-xs text-accent hover:underline font-bold"
+              >
+                Google マップで見る →
+              </a>
+            </div>
+          </div>
+
+          <!-- 最寄り駅 -->
+          <div class="bg-white rounded-2xl p-5 shadow-sm text-sm">
+            <h4 class="font-bold text-text-main mb-3">最寄り駅</h4>
+            <ul class="space-y-2 text-text-sub">
+              <li class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-accent flex-shrink-0"></span>
+                渋谷駅（JR各線・東急各線・東京メトロ）徒歩3分
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-accent-light flex-shrink-0"></span>
+                表参道駅（東京メトロ）徒歩10分
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== 8. ご予約（Calendly） ===================== -->
+  <section id="booking" class="py-20 md:py-28 bg-white">
+    <div class="max-w-4xl mx-auto px-4">
+
+      <!-- セクションヘッダー -->
+      <div class="text-center mb-10 fade-in">
+        <p class="text-xs tracking-[0.3em] text-accent mb-2 uppercase">Reservation</p>
+        <h2 class="text-2xl md:text-3xl font-bold text-text-main section-title">
+          ご予約はこちら
+        </h2>
+        <!-- 24時間コピー -->
+        <div class="mt-8 inline-flex items-center gap-2 bg-accent/8 border border-accent/20 rounded-full px-5 py-2.5">
+          <svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span class="text-sm text-accent font-bold">24時間いつでもオンライン予約できます</span>
+        </div>
+        <p class="mt-3 text-sm text-text-sub">
+          ご希望の日時を選択してください。確認メールが自動で届きます。
+        </p>
+      </div>
+
+      <!-- Calendly インラインウィジェット -->
+      <div class="calendly-wrapper fade-in mb-10">
+        <!-- ローディング中の表示 -->
+        <div class="calendly-fallback" id="calendlyLoading">
+          <div class="text-center py-10">
+            <svg class="w-8 h-8 text-accent-light mx-auto mb-3 animate-spin" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+            </svg>
+            <p class="text-text-sub text-sm">カレンダーを読み込み中...</p>
+          </div>
+        </div>
+        <div
+          class="calendly-inline-widget"
+          data-url="https://calendly.com/example/30min?hide_gdpr_banner=1&primary_color=8b7355"
+          style="min-width:320px;height:700px;"
+        ></div>
+      </div>
+
+      <!-- 区切り線 -->
+      <div class="divider-or text-xs text-text-sub fade-in mb-8">
+        またはお電話・LINEでも承ります
+      </div>
+
+      <!-- 代替 CTA ボタン -->
+      <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in">
+        <!-- 電話 -->
+        <a
+          href="tel:0312345678"
+          class="btn-primary inline-flex items-center justify-center gap-3 px-7 py-4 rounded-full text-sm font-bold shadow-md"
+        >
+          <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+          </svg>
+          <span>
+            <span class="block text-xs font-normal opacity-75">お電話でのご予約</span>
+            03-1234-5678
+          </span>
+        </a>
+
+        <!-- LINE -->
+        <a
+          href="https://line.me/ti/p/xxxxxxxxxx"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-line inline-flex items-center justify-center gap-3 px-7 py-4 rounded-full text-sm font-bold shadow-md"
+        >
+          <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+          </svg>
+          <span>
+            <span class="block text-xs font-normal opacity-80">LINEで予約・相談</span>
+            LINE予約はこちら
+          </span>
+        </a>
+      </div>
+
+      <!-- 営業時間 -->
+      <p class="mt-6 text-xs text-text-sub text-center">
+        電話受付：平日 10:00〜20:00 ／ 土日祝 9:00〜19:00　定休：火曜・第3月曜
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="bg-text-main py-10">
+    <div class="max-w-5xl mx-auto px-4 text-center">
+      <p class="text-lg font-bold tracking-widest text-white mb-1">BLOOM</p>
+      <p class="text-xs tracking-[0.2em] text-white/40 mb-6">HAIR SALON</p>
+      <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-white/50 mb-6">
+        <a href="#troubles" class="hover:text-white/80 transition-colors">お悩み</a>
+        <a href="#reasons"  class="hover:text-white/80 transition-colors">選ばれる理由</a>
+        <a href="#menu"     class="hover:text-white/80 transition-colors">メニュー</a>
+        <a href="#voice"    class="hover:text-white/80 transition-colors">お客様の声</a>
+        <a href="#stylist"  class="hover:text-white/80 transition-colors">スタイリスト</a>
+        <a href="#access"   class="hover:text-white/80 transition-colors">アクセス</a>
+        <a href="#booking"  class="hover:text-white/80 transition-colors">ご予約</a>
+      </nav>
+      <p class="text-xs text-white/30">
+        〒150-0002 東京都渋谷区渋谷1丁目○○番地 ○○ビル 3F<br/>
+        ☎ 03-1234-5678
+      </p>
+      <p class="mt-6 text-xs text-white/20">© 2024 Hair Salon BLOOM. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+
+  <!-- ===================== JS ===================== -->
+  <script>
+    // モバイルメニュートグル
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // モバイルメニューのリンクをクリックしたら閉じる
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // スクロールアニメーション
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    fadeEls.forEach(el => observer.observe(el));
+  </script>
+
+  <!-- Calendly ウィジェット読み込み -->
+  <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+
+  <script>
+    // Calendly ローディング表示の制御
+    (function () {
+      const loading = document.getElementById('calendlyLoading');
+      if (!loading) return;
+
+      // Calendlyが初期化されたらローディング表示を非表示にする
+      window.addEventListener('message', function (e) {
+        if (e.origin === 'https://calendly.com' && e.data && e.data.event) {
+          if (e.data.event.indexOf('calendly') === 0) {
+            loading.style.display = 'none';
+          }
+        }
+      });
+
+      // フォールバック：5秒後にスピナーを非表示
+      setTimeout(function () {
+        loading.style.display = 'none';
+      }, 5000);
+    })();
+  </script>
+
+</body>
+</html>

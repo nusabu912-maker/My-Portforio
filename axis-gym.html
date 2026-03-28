@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Gym AXIS｜新宿のパーソナルトレーニングジム</title>
+  <meta name="description" content="新宿駅徒歩3分・完全マンツーマンのパーソナルジム Personal Gym AXIS。2ヶ月で結果を出すプログラム＋食事管理サポートで、ダイエット・ボディメイクを本気でサポートします。" />
+  <meta name="keywords" content="新宿,パーソナルジム,パーソナルトレーニング,ダイエット,ボディメイク,マンツーマン,食事管理,新宿区" />
+
+  <!-- OGP -->
+  <meta property="og:title" content="Personal Gym AXIS｜新宿のパーソナルトレーニングジム" />
+  <meta property="og:description" content="新宿駅徒歩3分・完全マンツーマン。2ヶ月で体を変える覚悟はありますか？" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://personalgym-axis.example.com/" />
+  <meta property="og:image" content="https://placehold.co/1200x630/0f1f3d/f07c2a?text=Personal+Gym+AXIS" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Personal Gym AXIS｜新宿のパーソナルトレーニングジム" />
+  <meta name="twitter:description" content="新宿駅徒歩3分・完全マンツーマン。2ヶ月で体を変える覚悟はありますか？" />
+  <meta name="twitter:image" content="https://placehold.co/1200x630/0f1f3d/f07c2a?text=Personal+Gym+AXIS" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy:        '#0f1f3d',
+            'navy-mid':  '#1a3260',
+            'navy-light':'#243d70',
+            orange:      '#f07c2a',
+            'orange-dark':'#c85e10',
+            'orange-light':'#fba563',
+            'text-main': '#ffffff',
+            'text-sub':  '#a0aec0',
+            'text-dark': '#1a1a2e',
+          },
+          fontFamily: {
+            sans: ['"游ゴシック"', '"Yu Gothic"', 'YuGothic', '"Hiragino Kaku Gothic ProN"', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #0f1f3d;
+      color: #ffffff;
+      font-family: "游ゴシック", "Yu Gothic", YuGothic, "Hiragino Kaku Gothic ProN", sans-serif;
+      font-weight: 500;
+    }
+
+    /* ナビ */
+    .nav-link { transition: color 0.2s; }
+    .nav-link:hover { color: #f07c2a; }
+
+    /* ヒーロー グラデーション */
+    .hero-overlay {
+      background: linear-gradient(
+        to right,
+        rgba(15, 31, 61, 0.92) 0%,
+        rgba(15, 31, 61, 0.70) 50%,
+        rgba(15, 31, 61, 0.30) 100%
+      );
+    }
+    @media (max-width: 767px) {
+      .hero-overlay {
+        background: rgba(15, 31, 61, 0.82);
+      }
+    }
+
+    /* セクション見出し */
+    .section-label {
+      letter-spacing: 0.3em;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #f07c2a;
+      text-transform: uppercase;
+    }
+    .section-title-line {
+      display: inline-block;
+      position: relative;
+    }
+    .section-title-line::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -10px;
+      width: 48px;
+      height: 3px;
+      background: linear-gradient(90deg, #f07c2a, #fba563);
+      border-radius: 9999px;
+    }
+
+    /* 悩みカード */
+    .trouble-card {
+      border: 1px solid rgba(240, 124, 42, 0.2);
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    }
+    .trouble-card:hover {
+      border-color: rgba(240, 124, 42, 0.6);
+      transform: translateY(-5px);
+      box-shadow: 0 12px 40px rgba(240, 124, 42, 0.12);
+    }
+
+    /* 理由 交互 */
+    @media (min-width: 768px) {
+      .reason-row:nth-child(even) { flex-direction: row-reverse; }
+    }
+
+    /* 人気バッジ */
+    .badge-popular {
+      background: linear-gradient(135deg, #f07c2a, #fba563);
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      white-space: nowrap;
+    }
+
+    /* 星 */
+    .star { color: #f59e0b; }
+
+    /* CTA ボタン */
+    .btn-orange {
+      background: linear-gradient(135deg, #f07c2a, #c85e10);
+      color: #fff;
+      transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-orange:hover {
+      opacity: 0.9;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(240, 124, 42, 0.5);
+    }
+
+    .btn-outline {
+      border: 2px solid #f07c2a;
+      color: #f07c2a;
+      transition: background-color 0.2s, color 0.2s, transform 0.2s;
+    }
+    .btn-outline:hover {
+      background-color: #f07c2a;
+      color: #fff;
+      transform: translateY(-3px);
+    }
+
+    /* プラン カード */
+    .plan-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+    .plan-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(240,124,42,0.4);
+      box-shadow: 0 16px 48px rgba(240,124,42,0.12);
+    }
+    .plan-card.featured {
+      background: rgba(240,124,42,0.08);
+      border-color: rgba(240,124,42,0.5);
+    }
+
+    /* 声カード */
+    .voice-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* フェードイン */
+    .fade-in { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* カウンター背景 */
+    .counter-bg {
+      background: linear-gradient(135deg, rgba(240,124,42,0.15) 0%, rgba(15,31,61,0) 60%);
+    }
+
+    /* グロー */
+    .glow-orange { box-shadow: 0 0 60px rgba(240,124,42,0.25); }
+
+    /* Before/After */
+    .ba-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* number counter animation */
+    .stat-number {
+      background: linear-gradient(135deg, #f07c2a, #fba563);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ===== お問い合わせフォーム ===== */
+
+    /* フォーム入力フィールド */
+    .form-input {
+      width: 100%;
+      padding: 12px 16px;
+      background: rgba(255,255,255,0.06);
+      border: 1.5px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-family: inherit;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .form-input::placeholder { color: rgba(255,255,255,0.3); }
+    .form-input:focus {
+      outline: none;
+      border-color: #f07c2a;
+      background: rgba(255,255,255,0.09);
+      box-shadow: 0 0 0 3px rgba(240,124,42,0.18);
+    }
+    .form-input.error {
+      border-color: #ef4444;
+      box-shadow: 0 0 0 3px rgba(239,68,68,0.15);
+    }
+    .form-input.valid {
+      border-color: #22c55e;
+    }
+
+    /* select の矢印 */
+    .form-select-wrap {
+      position: relative;
+    }
+    .form-select-wrap::after {
+      content: '';
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 6px solid rgba(255,255,255,0.4);
+      pointer-events: none;
+    }
+    select.form-input {
+      cursor: pointer;
+      padding-right: 38px;
+    }
+    select.form-input option { background: #1a3260; color: #fff; }
+
+    /* date picker のカレンダーアイコン色 */
+    input[type="date"].form-input::-webkit-calendar-picker-indicator {
+      filter: invert(0.7);
+      cursor: pointer;
+    }
+
+    /* エラーメッセージ */
+    .field-error {
+      display: none;
+      font-size: 0.75rem;
+      color: #f87171;
+      margin-top: 5px;
+    }
+    .field-error.visible { display: block; }
+
+    /* ラジオ風ボタングループ */
+    .radio-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .radio-btn-input { display: none; }
+    .radio-btn-label {
+      padding: 8px 18px;
+      border: 1.5px solid rgba(255,255,255,0.15);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.65);
+      cursor: pointer;
+      transition: border-color 0.18s, color 0.18s, background 0.18s;
+      user-select: none;
+    }
+    .radio-btn-label:hover { border-color: #f07c2a; color: #fff; }
+    .radio-btn-input:checked + .radio-btn-label {
+      border-color: #f07c2a;
+      background: rgba(240,124,42,0.15);
+      color: #fba563;
+      font-weight: 700;
+    }
+
+    /* フォームラベル */
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 7px;
+      letter-spacing: 0.03em;
+    }
+    .form-label .req {
+      display: inline-block;
+      background: #f07c2a;
+      color: #fff;
+      font-size: 0.65rem;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .form-label .opt {
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,0.25);
+      color: rgba(255,255,255,0.4);
+      font-size: 0.65rem;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* サンクス画面 */
+    #formThanks {
+      display: none;
+    }
+    #formThanks.visible { display: block; }
+
+    /* 送信エラーバナー */
+    #submitError {
+      display: none;
+    }
+    #submitError.visible { display: block; }
+
+    /* 送信ボタン loading 状態 */
+    .btn-submitting {
+      opacity: 0.7;
+      pointer-events: none;
+      cursor: not-allowed;
+    }
+    .btn-submitting::after {
+      content: ' 送信中...';
+    }
+  </style>
+</head>
+
+<body class="antialiased">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-navy/90 backdrop-blur-md border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <!-- ロゴ -->
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-orange rounded flex items-center justify-center flex-shrink-0">
+          <span class="text-white font-black text-sm">A</span>
+        </div>
+        <div class="leading-tight">
+          <span class="block text-sm font-black tracking-widest text-white">AXIS</span>
+          <span class="block text-[9px] tracking-[0.2em] text-text-sub">PERSONAL GYM</span>
+        </div>
+      </a>
+
+      <!-- PC ナビ -->
+      <nav class="hidden md:flex items-center gap-5 text-sm text-text-sub">
+        <a href="#troubles" class="nav-link">お悩み</a>
+        <a href="#reasons"  class="nav-link">選ばれる理由</a>
+        <a href="#plan"     class="nav-link">料金プラン</a>
+        <a href="#voice"    class="nav-link">お客様の声</a>
+        <a href="#trainer"  class="nav-link">トレーナー</a>
+        <a href="#access"   class="nav-link">アクセス</a>
+        <a href="#contact"  class="nav-link">お問い合わせ</a>
+        <a href="tel:0312345678"
+           class="btn-orange px-5 py-2 rounded-full text-xs font-bold ml-2">
+          無料体験を予約
+        </a>
+      </nav>
+
+      <!-- モバイルボタン -->
+      <button id="menuBtn" class="md:hidden text-white/70 p-2" aria-label="メニューを開く">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- モバイルドロワー -->
+    <div id="mobileMenu" class="hidden md:hidden bg-navy-mid border-t border-white/5 px-4 pb-5">
+      <nav class="flex flex-col gap-0 pt-2 text-sm text-text-sub">
+        <a href="#troubles" class="nav-link py-3 border-b border-white/5">お悩み</a>
+        <a href="#reasons"  class="nav-link py-3 border-b border-white/5">選ばれる理由</a>
+        <a href="#plan"     class="nav-link py-3 border-b border-white/5">料金プラン</a>
+        <a href="#voice"    class="nav-link py-3 border-b border-white/5">お客様の声</a>
+        <a href="#trainer"  class="nav-link py-3 border-b border-white/5">トレーナー</a>
+        <a href="#access"   class="nav-link py-3 border-b border-white/5">アクセス</a>
+        <a href="#contact"  class="nav-link py-3">お問い合わせ</a>
+        <a href="tel:0312345678" class="btn-orange text-center py-3 rounded-full font-bold mt-4">
+          無料体験を予約
+        </a>
+      </nav>
+    </div>
+  </header>
+
+
+  <!-- ==================== 1. HERO ==================== -->
+  <section id="hero" class="relative min-h-screen flex items-center overflow-hidden pt-16">
+    <!-- 背景 -->
+    <img
+      src="https://placehold.co/1600x900/0a1628/f07c2a?text=Personal+Gym+AXIS"
+      alt="Personal Gym AXISのトレーニング風景"
+      class="absolute inset-0 w-full h-full object-cover"
+    />
+    <div class="hero-overlay absolute inset-0"></div>
+
+    <!-- 装飾ライン -->
+    <div class="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-orange/5 to-transparent pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-navy to-transparent pointer-events-none"></div>
+
+    <div class="relative z-10 w-full max-w-6xl mx-auto px-6 py-20">
+      <div class="max-w-2xl">
+        <!-- タグライン -->
+        <div class="inline-flex items-center gap-2 bg-orange/15 border border-orange/30 rounded-full px-4 py-1.5 mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-orange flex-shrink-0"></span>
+          <span class="text-xs text-orange-light font-bold tracking-wider">新宿駅徒歩3分・完全マンツーマン指導</span>
+        </div>
+
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight mb-6">
+          2ヶ月で、<br/>
+          体を変える<span class="text-orange">覚悟</span>は<br/>
+          ありますか？
+        </h1>
+
+        <p class="text-sm md:text-base text-text-sub mb-10 leading-relaxed">
+          新宿駅徒歩3分・完全マンツーマンのパーソナルジム<br/>
+          食事管理サポート付きで、確実に結果を出します。
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="tel:0312345678"
+             class="btn-orange inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-base font-black shadow-xl">
+            <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+            無料体験を今すぐ予約
+          </a>
+          <a href="#plan" class="btn-outline inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-base font-bold">
+            料金プランを見る
+          </a>
+        </div>
+
+        <!-- 無料体験訴求 -->
+        <p class="mt-5 text-xs text-text-sub">
+          <span class="text-orange font-bold">✓ 無料体験</span> 実施中
+          <span class="text-orange font-bold">✓ 入会金</span> 0円
+          <span class="text-orange font-bold">✓ 縛り</span> なし
+        </p>
+      </div>
+    </div>
+
+    <!-- 実績カウンター -->
+    <div class="absolute bottom-8 left-0 right-0 z-10">
+      <div class="max-w-4xl mx-auto px-6">
+        <div class="grid grid-cols-3 gap-4 md:gap-8 text-center">
+          <div>
+            <p class="stat-number text-2xl md:text-4xl font-black">500<span class="text-lg md:text-2xl">+</span></p>
+            <p class="text-xs text-text-sub mt-1">卒業会員数</p>
+          </div>
+          <div>
+            <p class="stat-number text-2xl md:text-4xl font-black">94<span class="text-lg md:text-2xl">%</span></p>
+            <p class="text-xs text-text-sub mt-1">目標達成率</p>
+          </div>
+          <div>
+            <p class="stat-number text-2xl md:text-4xl font-black">-8<span class="text-lg md:text-2xl">kg</span></p>
+            <p class="text-xs text-text-sub mt-1">2ヶ月平均減量</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== 2. お悩み ==================== -->
+  <section id="troubles" class="py-20 md:py-28 bg-navy">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-14 fade-in">
+        <p class="section-label mb-3">Your Troubles</p>
+        <h2 class="text-2xl md:text-3xl font-black text-white">
+          <span class="section-title-line">こんなお悩みありませんか？</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+        <!-- 悩み1 -->
+        <div class="trouble-card bg-navy-mid rounded-2xl p-8 fade-in">
+          <div class="w-14 h-14 mb-5 flex items-center justify-center bg-orange/15 rounded-xl">
+            <svg class="w-7 h-7 text-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-3">一人では続けられない</h3>
+          <p class="text-sm text-text-sub leading-relaxed">
+            ジムに入会してもすぐ通わなくなる、宅トレを始めても三日坊主…。モチベーションの維持が最大の壁になっていませんか？
+          </p>
+        </div>
+
+        <!-- 悩み2 -->
+        <div class="trouble-card bg-navy-mid rounded-2xl p-8 fade-in">
+          <div class="w-14 h-14 mb-5 flex items-center justify-center bg-orange/15 rounded-xl">
+            <svg class="w-7 h-7 text-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-3">食事制限だけでは落ちない</h3>
+          <p class="text-sm text-text-sub leading-relaxed">
+            がんばって食事を減らしても体重が変わらない、むしろリバウンドしてしまう。間違ったダイエットを繰り返していませんか？
+          </p>
+        </div>
+
+        <!-- 悩み3 -->
+        <div class="trouble-card bg-navy-mid rounded-2xl p-8 fade-in">
+          <div class="w-14 h-14 mb-5 flex items-center justify-center bg-orange/15 rounded-xl">
+            <svg class="w-7 h-7 text-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-3">何をすればいいかわからない</h3>
+          <p class="text-sm text-text-sub leading-relaxed">
+            どのトレーニングをどれくらいやればいいのか、何を食べれば痩せるのか。情報が多すぎて何を信じればいいかわからなくなっていませんか？
+          </p>
+        </div>
+
+      </div>
+
+      <!-- 解決ライン -->
+      <div class="mt-12 text-center fade-in">
+        <div class="inline-block bg-orange/10 border border-orange/25 rounded-2xl px-8 py-6 max-w-2xl">
+          <p class="text-base md:text-lg font-bold text-white leading-relaxed">
+            AXISでは、そのすべての悩みに<span class="text-orange">専属トレーナーが1対1</span>で向き合い、<br class="hidden sm:block"/>
+            あなただけの最短ルートで結果を出します。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== 3. 選ばれる理由 ==================== -->
+  <section id="reasons" class="py-20 md:py-28 bg-navy-mid">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-14 fade-in">
+        <p class="section-label mb-3">Why Choose Us</p>
+        <h2 class="text-2xl md:text-3xl font-black text-white">
+          <span class="section-title-line">当ジムが選ばれる3つの理由</span>
+        </h2>
+      </div>
+
+      <div class="flex flex-col gap-16">
+
+        <!-- 理由1 -->
+        <div class="reason-row flex flex-col md:flex-row items-center gap-8 md:gap-12 fade-in">
+          <div class="md:w-1/2">
+            <div class="relative">
+              <img
+                src="https://placehold.co/600x400/0a1628/f07c2a?text=1on1+Training"
+                alt="完全マンツーマン指導"
+                class="w-full rounded-2xl object-cover aspect-[3/2] glow-orange"
+              />
+              <div class="absolute -bottom-3 -right-3 bg-orange text-white text-xs font-black px-4 py-2 rounded-full">
+                完全1対1
+              </div>
+            </div>
+          </div>
+          <div class="md:w-1/2">
+            <p class="text-6xl font-black text-orange/15 mb-0 leading-none select-none">01</p>
+            <h3 class="text-xl md:text-2xl font-black text-white mb-4 -mt-3">
+              完全マンツーマン指導で<br/>サボれない環境を作る
+            </h3>
+            <p class="text-sm md:text-base text-text-sub leading-relaxed">
+              他のジムのようにトレーナーが複数客を掛け持ちする体制ではなく、セッション中は完全に1対1。フォームチェック・負荷調整をリアルタイムで行い、ケガなく最大効果を引き出します。次回の予約を入れることで、確実に継続できる仕組みを作ります。
+            </p>
+          </div>
+        </div>
+
+        <!-- 理由2 -->
+        <div class="reason-row flex flex-col md:flex-row items-center gap-8 md:gap-12 fade-in">
+          <div class="md:w-1/2">
+            <div class="relative">
+              <img
+                src="https://placehold.co/600x400/0d1a36/f07c2a?text=Meal+Support"
+                alt="食事管理サポート"
+                class="w-full rounded-2xl object-cover aspect-[3/2] glow-orange"
+              />
+              <div class="absolute -bottom-3 -right-3 bg-orange text-white text-xs font-black px-4 py-2 rounded-full">
+                食事指導込み
+              </div>
+            </div>
+          </div>
+          <div class="md:w-1/2">
+            <p class="text-6xl font-black text-orange/15 mb-0 leading-none select-none">02</p>
+            <h3 class="text-xl md:text-2xl font-black text-white mb-4 -mt-3">
+              食事管理サポートで<br/>トレーニング効果を最大化
+            </h3>
+            <p class="text-sm md:text-base text-text-sub leading-relaxed">
+              ダイエット・ボディメイクの成果は運動3割・食事7割と言われます。AXISでは全プランに食事管理サポートが標準付帯。LINEで毎日の食事写真を送るだけで、専属トレーナーがアドバイス。我慢しすぎず、正しく食べて痩せる習慣を身につけます。
+            </p>
+          </div>
+        </div>
+
+        <!-- 理由3 -->
+        <div class="reason-row flex flex-col md:flex-row items-center gap-8 md:gap-12 fade-in">
+          <div class="md:w-1/2">
+            <div class="relative">
+              <img
+                src="https://placehold.co/600x400/0c1830/f07c2a?text=2Month+Result"
+                alt="2ヶ月プログラム"
+                class="w-full rounded-2xl object-cover aspect-[3/2] glow-orange"
+              />
+              <div class="absolute -bottom-3 -right-3 bg-orange text-white text-xs font-black px-4 py-2 rounded-full">
+                最短2ヶ月
+              </div>
+            </div>
+          </div>
+          <div class="md:w-1/2">
+            <p class="text-6xl font-black text-orange/15 mb-0 leading-none select-none">03</p>
+            <h3 class="text-xl md:text-2xl font-black text-white mb-4 -mt-3">
+              科学的根拠に基づく<br/>2ヶ月集中プログラム
+            </h3>
+            <p class="text-sm md:text-base text-text-sub leading-relaxed">
+              目標・体質・生活スタイルをもとに、ゴールから逆算したオーダーメイドプログラムを設計。ただ筋トレをこなすのではなく、毎セッションに意味を持たせます。卒業後も一人でトレーニングできる「自立した身体」を目指します。
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== 4. 料金プラン ==================== -->
+  <section id="plan" class="py-20 md:py-28 bg-navy">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-14 fade-in">
+        <p class="section-label mb-3">Price Plan</p>
+        <h2 class="text-2xl md:text-3xl font-black text-white">
+          <span class="section-title-line">料金プラン</span>
+        </h2>
+        <p class="mt-8 text-sm text-text-sub">表示価格はすべて税込・月額費用です。入会金・事務手数料は一切不要。</p>
+      </div>
+
+      <!-- プランカード（3列） -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 fade-in">
+
+        <!-- 月8回 -->
+        <div class="plan-card rounded-2xl p-7 flex flex-col">
+          <p class="text-xs text-text-sub tracking-widest mb-2 uppercase">Light</p>
+          <h3 class="text-lg font-black text-white mb-1">月8回プラン</h3>
+          <p class="text-4xl font-black text-white mt-3 mb-1">
+            ¥49,800
+            <span class="text-sm font-normal text-text-sub">/ 月</span>
+          </p>
+          <p class="text-xs text-text-sub mb-6">1回あたり ¥6,225</p>
+          <ul class="space-y-2 text-sm text-text-sub flex-1 mb-7">
+            <li class="flex items-center gap-2"><span class="text-orange text-base leading-none">✓</span> 週2回ペース</li>
+            <li class="flex items-center gap-2"><span class="text-orange text-base leading-none">✓</span> 専属トレーナー固定</li>
+            <li class="flex items-center gap-2"><span class="text-orange text-base leading-none">✓</span> 食事管理サポート込み</li>
+            <li class="flex items-center gap-2"><span class="text-orange text-base leading-none">✓</span> 体組成計測（毎回）</li>
+            <li class="flex items-center gap-2"><span class="text-orange text-base leading-none">✓</span> LINEサポート無制限</li>
+          </ul>
+          <a href="tel:0312345678"
+             class="btn-outline text-center py-3 rounded-full text-sm font-bold">
+            無料体験を予約
+          </a>
+        </div>
+
+        <!-- 月12回 （人気） -->
+        <div class="plan-card featured rounded-2xl p-7 flex flex-col relative">
+          <!-- 人気バッジ -->
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2">
+            <span class="badge-popular text-sm px-5 py-1">人気No.1</span>
+          </div>
+          <p class="text-xs text-orange tracking-widest mb-2 uppercase font-bold mt-2">Standard</p>
+          <h3 class="text-lg font-black text-white mb-1">月12回プラン</h3>
+          <p class="text-4xl font-black text-orange mt-3 mb-1">
+            ¥68,000
+            <span class="text-sm font-normal text-text-sub">/ 月</span>
+          </p>
+          <p class="text-xs text-text-sub mb-6">1回あたり ¥5,667</p>
+          <ul class="space-y-2 text-sm text-text-sub flex-1 mb-7">
+            <li class="flex items-center gap-2"><span class="text-orange text-base leading-none">✓</span> 週3回ペース</li>
+            <li class="flex items-center gap-2"><span class="text-orange text-base leading-none">✓</span> 専属トレーナー固定</li>
+            <li class="flex items-center gap-2"><span class="text-orange text-base leading-none">✓</span> 食事管理サポート込み</li>
+            <li class="flex items-center gap-2"><span class="text-orange text-base leading-none">✓</span> 体組成計測（毎回）</li>
+            <li class="flex items-center gap-2"><span class="text-orange text-base leading-none">✓</span> LINEサポート無制限</li>
+            <li class="flex items-center gap-2"><span class="text-orange text-base leading-none">✓</span> 月次レポート作成</li>
+          </ul>
+          <a href="tel:0312345678"
+             class="btn-orange text-center py-3 rounded-full text-sm font-bold">
+            無料体験を予約
+          </a>
+        </div>
+
+        <!-- 月16回 -->
+        <div class="plan-card rounded-2xl p-7 flex flex-col">
+          <p class="text-xs text-text-sub tracking-widest mb-2 uppercase">Premium</p>
+          <h3 class="text-lg font-black text-white mb-1">月16回プラン</h3>
+          <p class="text-4xl font-black text-white mt-3 mb-1">
+            ¥88,000
+            <span class="text-sm font-normal text-text-sub">/ 月</span>
+          </p>
+          <p class="text-xs text-text-sub mb-6">1回あたり ¥5,500</p>
+          <ul class="space-y-2 text-sm text-text-sub flex-1 mb-7">
+            <li class="flex items-center gap-2"><span class="text-orange text-base leading-none">✓</span> 週4回ペース</li>
+            <li class="flex items-center gap-2"><span class="text-orange text-base leading-none">✓</span> 専属トレーナー固定</li>
+            <li class="flex items-center gap-2"><span class="text-orange text-base leading-none">✓</span> 食事管理サポート込み</li>
+            <li class="flex items-center gap-2"><span class="text-orange text-base leading-none">✓</span> 体組成計測（毎回）</li>
+            <li class="flex items-center gap-2"><span class="text-orange text-base leading-none">✓</span> LINEサポート無制限</li>
+            <li class="flex items-center gap-2"><span class="text-orange text-base leading-none">✓</span> 月次レポート作成</li>
+            <li class="flex items-center gap-2"><span class="text-orange text-base leading-none">✓</span> 栄養サプリ相談</li>
+          </ul>
+          <a href="tel:0312345678"
+             class="btn-outline text-center py-3 rounded-full text-sm font-bold">
+            無料体験を予約
+          </a>
+        </div>
+
+      </div>
+
+      <!-- 共通注釈 -->
+      <div class="mt-8 bg-navy-mid rounded-xl p-5 text-xs text-text-sub text-center fade-in space-y-1">
+        <p>※ 全プラン：入会金・事務手数料 0円　※ 最低契約期間なし（いつでも退会可）</p>
+        <p>※ 無料体験（60分）はカウンセリング＋実際のトレーニングを体験できます</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== 5. Before / After ・ お客様の声 ==================== -->
+  <section id="voice" class="py-20 md:py-28 bg-navy-mid">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-14 fade-in">
+        <p class="section-label mb-3">Results &amp; Voice</p>
+        <h2 class="text-2xl md:text-3xl font-black text-white">
+          <span class="section-title-line">Before / After・お客様の声</span>
+        </h2>
+      </div>
+
+      <!-- Before/After カード -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-14">
+
+        <!-- ケース1 -->
+        <div class="ba-card rounded-2xl overflow-hidden fade-in">
+          <div class="grid grid-cols-2 divide-x divide-white/10">
+            <div class="relative">
+              <img
+                src="https://placehold.co/300x360/0a1628/4a6b5c?text=Before"
+                alt="Before"
+                class="w-full object-cover aspect-[5/6]"
+              />
+              <span class="absolute top-2 left-2 bg-white/10 backdrop-blur-sm text-white text-xs font-bold px-2 py-0.5 rounded">Before</span>
+            </div>
+            <div class="relative">
+              <img
+                src="https://placehold.co/300x360/0a1628/f07c2a?text=After"
+                alt="After"
+                class="w-full object-cover aspect-[5/6]"
+              />
+              <span class="absolute top-2 left-2 bg-orange/80 backdrop-blur-sm text-white text-xs font-bold px-2 py-0.5 rounded">After</span>
+            </div>
+          </div>
+          <div class="p-5">
+            <div class="flex items-center justify-between mb-2">
+              <p class="text-sm font-bold text-white">T.K さん（34歳・男性）</p>
+              <p class="text-orange font-black text-sm">-11kg</p>
+            </div>
+            <p class="text-xs text-text-sub">2ヶ月で11kg減量に成功。デスクワークで増えた体重をリセット。</p>
+          </div>
+        </div>
+
+        <!-- ケース2 -->
+        <div class="ba-card rounded-2xl overflow-hidden fade-in">
+          <div class="grid grid-cols-2 divide-x divide-white/10">
+            <div class="relative">
+              <img
+                src="https://placehold.co/300x360/0c1830/3a5a4a?text=Before"
+                alt="Before"
+                class="w-full object-cover aspect-[5/6]"
+              />
+              <span class="absolute top-2 left-2 bg-white/10 backdrop-blur-sm text-white text-xs font-bold px-2 py-0.5 rounded">Before</span>
+            </div>
+            <div class="relative">
+              <img
+                src="https://placehold.co/300x360/0c1830/f07c2a?text=After"
+                alt="After"
+                class="w-full object-cover aspect-[5/6]"
+              />
+              <span class="absolute top-2 left-2 bg-orange/80 backdrop-blur-sm text-white text-xs font-bold px-2 py-0.5 rounded">After</span>
+            </div>
+          </div>
+          <div class="p-5">
+            <div class="flex items-center justify-between mb-2">
+              <p class="text-sm font-bold text-white">M.S さん（28歳・女性）</p>
+              <p class="text-orange font-black text-sm">-7kg</p>
+            </div>
+            <p class="text-xs text-text-sub">ウエスト-12cm。産後ボディメイクで理想体型を実現。</p>
+          </div>
+        </div>
+
+        <!-- ケース3 -->
+        <div class="ba-card rounded-2xl overflow-hidden fade-in">
+          <div class="grid grid-cols-2 divide-x divide-white/10">
+            <div class="relative">
+              <img
+                src="https://placehold.co/300x360/0d1a36/2e4e3e?text=Before"
+                alt="Before"
+                class="w-full object-cover aspect-[5/6]"
+              />
+              <span class="absolute top-2 left-2 bg-white/10 backdrop-blur-sm text-white text-xs font-bold px-2 py-0.5 rounded">Before</span>
+            </div>
+            <div class="relative">
+              <img
+                src="https://placehold.co/300x360/0d1a36/f07c2a?text=After"
+                alt="After"
+                class="w-full object-cover aspect-[5/6]"
+              />
+              <span class="absolute top-2 left-2 bg-orange/80 backdrop-blur-sm text-white text-xs font-bold px-2 py-0.5 rounded">After</span>
+            </div>
+          </div>
+          <div class="p-5">
+            <div class="flex items-center justify-between mb-2">
+              <p class="text-sm font-bold text-white">A.N さん（41歳・男性）</p>
+              <p class="text-orange font-black text-sm">+5kg筋肉</p>
+            </div>
+            <p class="text-xs text-text-sub">体重は維持しながら筋肉量+5kg。引き締まった体に変身。</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 声カード -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+        <!-- 声1 -->
+        <div class="voice-card rounded-2xl p-6 fade-in flex flex-col">
+          <div class="flex gap-0.5 mb-4">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            <span class="star">★</span><span class="star">★</span>
+          </div>
+          <p class="text-sm text-text-sub leading-relaxed flex-1">
+            「3つのジムを渡り歩いて諦めかけていましたが、AXISでは2ヶ月で人生初のマイナス10kgを達成。トレーナーさんが毎回的確なアドバイスをくれるので、モチベーションが落ちることがありませんでした。」
+          </p>
+          <div class="mt-5 pt-4 border-t border-white/10 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-orange/15 flex items-center justify-center text-orange font-black text-sm flex-shrink-0">T</div>
+            <div>
+              <p class="text-xs font-bold text-white">T.K さん</p>
+              <p class="text-xs text-text-sub">34歳・ITエンジニア（男性）</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 声2 -->
+        <div class="voice-card rounded-2xl p-6 fade-in flex flex-col">
+          <div class="flex gap-0.5 mb-4">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            <span class="star">★</span><span class="star">★</span>
+          </div>
+          <p class="text-sm text-text-sub leading-relaxed flex-1">
+            「食事管理のサポートが本当に良かった。LINEで写真を送るだけでアドバイスをもらえるので続けられました。我慢する食事制限ではなく"食べ方"が変わった感覚です。体重だけじゃなく肌や睡眠の質も上がりました。」
+          </p>
+          <div class="mt-5 pt-4 border-t border-white/10 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-orange/15 flex items-center justify-center text-orange font-black text-sm flex-shrink-0">M</div>
+            <div>
+              <p class="text-xs font-bold text-white">M.S さん</p>
+              <p class="text-xs text-text-sub">28歳・マーケター（女性）</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 声3 -->
+        <div class="voice-card rounded-2xl p-6 fade-in flex flex-col">
+          <div class="flex gap-0.5 mb-4">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            <span class="star">★</span><span class="star">★</span>
+          </div>
+          <p class="text-sm text-text-sub leading-relaxed flex-1">
+            「40代に入って代謝が落ちたと感じていましたが、正しい筋トレと食事でしっかり体が変わることを証明できました。卒業後も一人でトレーニングを継続できる知識がついたのが一番の財産です。」
+          </p>
+          <div class="mt-5 pt-4 border-t border-white/10 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-orange/15 flex items-center justify-center text-orange font-black text-sm flex-shrink-0">A</div>
+            <div>
+              <p class="text-xs font-bold text-white">A.N さん</p>
+              <p class="text-xs text-text-sub">41歳・経営者（男性）</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== 6. トレーナー紹介 ==================== -->
+  <section id="trainer" class="py-20 md:py-28 bg-navy">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-14 fade-in">
+        <p class="section-label mb-3">Trainer</p>
+        <h2 class="text-2xl md:text-3xl font-black text-white">
+          <span class="section-title-line">トレーナー紹介</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+
+        <!-- トレーナー1 -->
+        <div class="fade-in bg-navy-mid rounded-2xl overflow-hidden border border-white/5">
+          <div class="flex flex-col sm:flex-row">
+            <img
+              src="https://placehold.co/200x260/0a1628/f07c2a?text=Trainer"
+              alt="ヘッドトレーナー 佐藤 健太"
+              class="w-full sm:w-40 sm:h-52 object-cover flex-shrink-0"
+            />
+            <div class="p-6">
+              <p class="text-xs text-orange tracking-widest mb-1 uppercase font-bold">Head Trainer</p>
+              <h3 class="text-xl font-black text-white mb-1">佐藤 健太</h3>
+              <div class="flex flex-wrap gap-1.5 mb-3">
+                <span class="text-xs bg-orange/15 text-orange-light px-2 py-0.5 rounded border border-orange/25">NSCA-CPT</span>
+                <span class="text-xs bg-orange/15 text-orange-light px-2 py-0.5 rounded border border-orange/25">健康運動指導士</span>
+                <span class="text-xs bg-orange/15 text-orange-light px-2 py-0.5 rounded border border-orange/25">栄養士</span>
+              </div>
+              <p class="text-xs text-text-sub leading-relaxed">
+                大手フィットネスクラブでパーソナルトレーナーとして8年、延べ1,000名以上の指導実績。競技アスリートからシニアまで幅広く対応。AXIS創業トレーナーとして独自プログラムを開発。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- トレーナー2 -->
+        <div class="fade-in bg-navy-mid rounded-2xl overflow-hidden border border-white/5">
+          <div class="flex flex-col sm:flex-row">
+            <img
+              src="https://placehold.co/200x260/0c1830/f07c2a?text=Trainer"
+              alt="トレーナー 山本 麻衣"
+              class="w-full sm:w-40 sm:h-52 object-cover flex-shrink-0"
+            />
+            <div class="p-6">
+              <p class="text-xs text-orange tracking-widest mb-1 uppercase font-bold">Trainer</p>
+              <h3 class="text-xl font-black text-white mb-1">山本 麻衣</h3>
+              <div class="flex flex-wrap gap-1.5 mb-3">
+                <span class="text-xs bg-orange/15 text-orange-light px-2 py-0.5 rounded border border-orange/25">NSCA-CPT</span>
+                <span class="text-xs bg-orange/15 text-orange-light px-2 py-0.5 rounded border border-orange/25">ピラティス指導士</span>
+                <span class="text-xs bg-orange/15 text-orange-light px-2 py-0.5 rounded border border-orange/25">管理栄養士</span>
+              </div>
+              <p class="text-xs text-text-sub leading-relaxed">
+                管理栄養士・パーソナルトレーナーのダブルライセンス保有。女性の産後ダイエット・ボディメイクを専門とし、ホルモンバランスを考慮した独自プログラムが高評価。女性会員担当。
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== 7. 店舗情報・アクセス ==================== -->
+  <section id="access" class="py-20 md:py-28 bg-navy-mid">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-14 fade-in">
+        <p class="section-label mb-3">Access</p>
+        <h2 class="text-2xl md:text-3xl font-black text-white">
+          <span class="section-title-line">店舗情報・アクセス</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+
+        <!-- 店舗情報 -->
+        <div class="fade-in bg-navy rounded-2xl p-8 border border-white/5">
+          <h3 class="text-lg font-black text-white mb-6 pb-3 border-b border-white/10">店舗情報</h3>
+          <dl class="space-y-4 text-sm">
+            <div class="flex gap-4">
+              <dt class="w-20 flex-shrink-0 text-orange font-bold">店名</dt>
+              <dd class="text-white">Personal Gym AXIS</dd>
+            </div>
+            <div class="flex gap-4">
+              <dt class="w-20 flex-shrink-0 text-orange font-bold">住所</dt>
+              <dd class="text-white">〒160-0022<br/>東京都新宿区新宿3丁目○○番地<br/>○○ビル 5F</dd>
+            </div>
+            <div class="flex gap-4">
+              <dt class="w-20 flex-shrink-0 text-orange font-bold">アクセス</dt>
+              <dd class="text-white">新宿駅 東口より徒歩3分</dd>
+            </div>
+            <div class="flex gap-4">
+              <dt class="w-20 flex-shrink-0 text-orange font-bold">電話</dt>
+              <dd><a href="tel:0312345678" class="text-orange font-bold hover:underline">03-1234-5678</a></dd>
+            </div>
+            <div class="flex gap-4">
+              <dt class="w-20 flex-shrink-0 text-orange font-bold">営業時間</dt>
+              <dd class="text-white">
+                平日：7:00 〜 23:00<br/>
+                土日祝：8:00 〜 21:00
+              </dd>
+            </div>
+            <div class="flex gap-4">
+              <dt class="w-20 flex-shrink-0 text-orange font-bold">定休日</dt>
+              <dd class="text-white">年中無休（年末年始を除く）</dd>
+            </div>
+            <div class="flex gap-4">
+              <dt class="w-20 flex-shrink-0 text-orange font-bold">予約</dt>
+              <dd class="text-white">完全予約制</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- 地図エリア -->
+        <div class="fade-in flex flex-col gap-4">
+          <div class="bg-navy rounded-2xl overflow-hidden border border-white/5">
+            <img
+              src="https://placehold.co/600x360/0a1628/f07c2a?text=MAP+%7C+新宿駅徒歩3分"
+              alt="地図 新宿駅徒歩3分"
+              class="w-full object-cover aspect-[5/3]"
+            />
+            <div class="p-4 text-center">
+              <p class="text-xs text-text-sub">新宿駅 東口より徒歩3分</p>
+              <a href="https://maps.google.com"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="inline-block mt-2 text-xs text-orange hover:underline font-bold">
+                Google マップで見る →
+              </a>
+            </div>
+          </div>
+
+          <div class="bg-navy rounded-2xl p-5 border border-white/5 text-sm">
+            <h4 class="font-bold text-white mb-3">最寄り駅</h4>
+            <ul class="space-y-2 text-text-sub">
+              <li class="flex items-start gap-2">
+                <span class="w-2 h-2 rounded-full bg-orange mt-1.5 flex-shrink-0"></span>
+                新宿駅（JR各線・東京メトロ・都営地下鉄・小田急・京王）東口 徒歩3分
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-2 h-2 rounded-full bg-orange/40 mt-1.5 flex-shrink-0"></span>
+                新宿三丁目駅（東京メトロ副都心線・丸ノ内線・都営新宿線）徒歩2分
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-orange/10 border border-orange/20 rounded-xl p-4 text-xs text-text-sub">
+            <span class="text-orange font-bold">シャワー完備</span>　仕事帰り・出勤前のトレーニングも快適にご利用いただけます。
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== 8. 無料体験 CTA ==================== -->
+  <section id="cta" class="py-20 md:py-28 relative overflow-hidden">
+    <!-- 背景 -->
+    <div class="absolute inset-0 bg-navy">
+      <img
+        src="https://placehold.co/1600x600/050e1f/f07c2a?text=START+YOUR+CHANGE"
+        alt=""
+        class="w-full h-full object-cover opacity-20"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/80 to-navy/60"></div>
+    </div>
+    <!-- 装飾 -->
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-px h-32 bg-gradient-to-b from-transparent to-orange/30"></div>
+      <div class="absolute -top-20 -right-20 w-96 h-96 rounded-full border border-orange/10"></div>
+      <div class="absolute -bottom-20 -left-20 w-72 h-72 rounded-full border border-orange/10"></div>
+    </div>
+
+    <div class="relative z-10 max-w-3xl mx-auto px-4 text-center fade-in">
+      <p class="section-label mb-4">Free Trial</p>
+      <h2 class="text-2xl md:text-4xl font-black text-white mb-4 leading-tight">
+        まず<span class="text-orange">60分の無料体験</span>から<br/>
+        始めてみませんか？
+      </h2>
+      <p class="text-sm text-text-sub mb-4 leading-relaxed">
+        カウンセリング＋実際のトレーニングを無料で体験いただけます。<br class="hidden sm:block"/>
+        勧誘は一切ありません。まずは気軽にお問い合わせください。
+      </p>
+
+      <!-- 無料体験内容 -->
+      <div class="grid grid-cols-3 gap-3 mb-10 max-w-lg mx-auto">
+        <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+          <p class="text-orange font-black text-lg mb-0.5">①</p>
+          <p class="text-xs text-text-sub leading-snug">ヒアリング<br/>カウンセリング</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+          <p class="text-orange font-black text-lg mb-0.5">②</p>
+          <p class="text-xs text-text-sub leading-snug">体組成・<br/>姿勢チェック</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-xl p-3">
+          <p class="text-orange font-black text-lg mb-0.5">③</p>
+          <p class="text-xs text-text-sub leading-snug">トレーニング<br/>体験（30分）</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <!-- 電話 -->
+        <a href="tel:0312345678"
+           class="inline-flex items-center justify-center gap-3 px-8 py-5 rounded-full text-base font-black shadow-xl bg-white text-navy hover:bg-orange hover:text-white transition-colors">
+          <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+          </svg>
+          <span>
+            <span class="block text-xs font-normal opacity-60">お電話でご予約</span>
+            03-1234-5678
+          </span>
+        </a>
+
+        <!-- WEB予約 -->
+        <a href="#"
+           class="btn-orange inline-flex items-center justify-center gap-3 px-8 py-5 rounded-full text-base font-black shadow-xl">
+          <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          <span>
+            <span class="block text-xs font-normal opacity-80">WEB予約（24時間受付）</span>
+            無料体験を予約する
+          </span>
+        </a>
+      </div>
+
+      <p class="mt-8 text-xs text-text-sub">
+        営業時間：平日 7:00〜23:00 ／ 土日祝 8:00〜21:00　年中無休
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ==================== お問い合わせフォーム ==================== -->
+  <section id="contact" class="py-20 md:py-28 bg-navy">
+    <div class="max-w-3xl mx-auto px-4">
+
+      <!-- ヘッダー -->
+      <div class="text-center mb-12 fade-in">
+        <p class="section-label mb-3">Contact</p>
+        <h2 class="text-2xl md:text-3xl font-black text-white">
+          <span class="section-title-line">お問い合わせ</span>
+        </h2>
+        <p class="mt-8 text-sm text-text-sub leading-relaxed">
+          無料体験のご予約・ご質問はフォームよりお気軽にどうぞ。<br class="hidden sm:block"/>
+          通常1〜2営業日以内にご返信いたします。
+        </p>
+      </div>
+
+      <!-- ===== フォーム本体 ===== -->
+      <div id="formWrap" class="fade-in">
+        <!-- 送信エラーバナー -->
+        <div id="submitError"
+             class="bg-red-900/40 border border-red-500/50 rounded-xl px-5 py-4 mb-6 text-sm text-red-300 flex items-start gap-3">
+          <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span id="submitErrorMsg">送信中にエラーが発生しました。しばらく経ってから再度お試しください。</span>
+        </div>
+
+        <form
+          id="contactForm"
+          action="https://formspree.io/f/あなたのFormspree-ID"
+          method="POST"
+          novalidate
+        >
+          <!-- Formspree スパム対策フィールド（蜂蜜罠） -->
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+          <!-- 返信先メール -->
+          <input type="hidden" name="_replyto" id="replytoHidden" />
+
+          <div class="bg-navy-mid rounded-2xl border border-white/8 p-6 md:p-8 space-y-6">
+
+            <!-- お名前 / 電話番号 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label class="form-label" for="f_name">
+                  お名前<span class="req">必須</span>
+                </label>
+                <input
+                  class="form-input"
+                  type="text"
+                  id="f_name"
+                  name="name"
+                  placeholder="山田 太郎"
+                  autocomplete="name"
+                />
+                <p class="field-error" id="err_name">お名前を入力してください</p>
+              </div>
+              <div>
+                <label class="form-label" for="f_tel">
+                  電話番号<span class="req">必須</span>
+                </label>
+                <input
+                  class="form-input"
+                  type="tel"
+                  id="f_tel"
+                  name="tel"
+                  placeholder="090-1234-5678"
+                  autocomplete="tel"
+                  inputmode="tel"
+                />
+                <p class="field-error" id="err_tel">正しい電話番号を入力してください</p>
+              </div>
+            </div>
+
+            <!-- メールアドレス -->
+            <div>
+              <label class="form-label" for="f_email">
+                メールアドレス<span class="req">必須</span>
+              </label>
+              <input
+                class="form-input"
+                type="email"
+                id="f_email"
+                name="email"
+                placeholder="example@email.com"
+                autocomplete="email"
+                inputmode="email"
+              />
+              <p class="field-error" id="err_email">正しいメールアドレスを入力してください</p>
+            </div>
+
+            <!-- ご利用日 / ご利用時間 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label class="form-label" for="f_date">
+                  ご利用日<span class="opt">任意</span>
+                </label>
+                <input
+                  class="form-input"
+                  type="date"
+                  id="f_date"
+                  name="date"
+                />
+                <p class="field-error" id="err_date">過去の日付は選択できません</p>
+              </div>
+              <div>
+                <label class="form-label" for="f_time">
+                  ご利用時間<span class="opt">任意</span>
+                </label>
+                <div class="form-select-wrap">
+                  <select class="form-input" id="f_time" name="time">
+                    <option value="">-- 時間帯を選択 --</option>
+                    <option value="17:00">17:00</option>
+                    <option value="17:30">17:30</option>
+                    <option value="18:00">18:00</option>
+                    <option value="18:30">18:30</option>
+                    <option value="19:00">19:00</option>
+                    <option value="19:30">19:30</option>
+                    <option value="20:00">20:00</option>
+                    <option value="20:30">20:30</option>
+                    <option value="21:00">21:00</option>
+                    <option value="21:30">21:30</option>
+                    <option value="22:00">22:00</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- ご利用人数 -->
+            <div>
+              <label class="form-label" for="f_guests">
+                ご利用人数<span class="opt">任意</span>
+              </label>
+              <div class="form-select-wrap">
+                <select class="form-input" id="f_guests" name="guests">
+                  <option value="">-- 人数を選択 --</option>
+                  <option value="1">1名</option>
+                  <option value="2">2名</option>
+                  <option value="3">3名</option>
+                  <option value="4">4名</option>
+                  <option value="5">5名</option>
+                  <option value="6">6名</option>
+                  <option value="7">7名</option>
+                  <option value="8">8名</option>
+                  <option value="9">9名</option>
+                  <option value="10">10名</option>
+                  <option value="11">11名</option>
+                  <option value="12">12名</option>
+                  <option value="13">13名</option>
+                  <option value="14">14名</option>
+                  <option value="15">15名</option>
+                  <option value="16">16名</option>
+                  <option value="17">17名</option>
+                  <option value="18">18名</option>
+                  <option value="19">19名</option>
+                  <option value="20">20名</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- ご利用目的 -->
+            <div>
+              <label class="form-label">
+                ご利用目的<span class="opt">任意</span>
+              </label>
+              <div class="radio-btn-group">
+                <input class="radio-btn-input" type="radio" id="purpose_entertain" name="purpose" value="接待" />
+                <label class="radio-btn-label" for="purpose_entertain">接待</label>
+
+                <input class="radio-btn-input" type="radio" id="purpose_anniv" name="purpose" value="記念日" />
+                <label class="radio-btn-label" for="purpose_anniv">記念日</label>
+
+                <input class="radio-btn-input" type="radio" id="purpose_family" name="purpose" value="家族" />
+                <label class="radio-btn-label" for="purpose_family">家族</label>
+
+                <input class="radio-btn-input" type="radio" id="purpose_other" name="purpose" value="その他" />
+                <label class="radio-btn-label" for="purpose_other">その他</label>
+              </div>
+            </div>
+
+            <!-- 個室希望 -->
+            <div>
+              <label class="form-label">
+                個室希望<span class="opt">任意</span>
+              </label>
+              <div class="radio-btn-group">
+                <input class="radio-btn-input" type="radio" id="room_yes"    name="private_room" value="あり" />
+                <label class="radio-btn-label" for="room_yes">あり</label>
+
+                <input class="radio-btn-input" type="radio" id="room_no"     name="private_room" value="なし" />
+                <label class="radio-btn-label" for="room_no">なし</label>
+
+                <input class="radio-btn-input" type="radio" id="room_either" name="private_room" value="どちらでも" />
+                <label class="radio-btn-label" for="room_either">どちらでも</label>
+              </div>
+            </div>
+
+            <!-- アレルギー・苦手な食材 -->
+            <div>
+              <label class="form-label" for="f_allergy">
+                アレルギー・苦手な食材<span class="opt">任意</span>
+              </label>
+              <textarea
+                class="form-input"
+                id="f_allergy"
+                name="allergy"
+                rows="3"
+                placeholder="例：えび、かに、小麦、そば、卵 など"
+                style="resize: vertical; min-height: 80px;"
+              ></textarea>
+            </div>
+
+            <!-- プライバシーポリシー同意 -->
+            <div class="flex items-start gap-3 pt-1">
+              <input
+                type="checkbox"
+                id="f_agree"
+                name="agree"
+                class="w-4 h-4 mt-1 accent-orange flex-shrink-0 cursor-pointer"
+              />
+              <label for="f_agree" class="text-xs text-text-sub cursor-pointer leading-relaxed">
+                個人情報の取り扱いについて同意します。お預かりした情報はご予約・お問い合わせ対応のみに使用し、第三者への提供は行いません。
+              </label>
+            </div>
+            <p class="field-error" id="err_agree">同意のチェックをお願いします</p>
+
+          </div><!-- /bg-navy-mid -->
+
+          <!-- 送信ボタン -->
+          <div class="mt-6 text-center">
+            <button
+              type="submit"
+              id="submitBtn"
+              class="btn-orange inline-flex items-center justify-center gap-2 px-10 py-4 rounded-full font-black text-base shadow-xl"
+            >
+              <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+              </svg>
+              送信する
+            </button>
+            <p class="mt-3 text-xs text-text-sub">
+              ※ 送信後、確認メールが自動で届きます
+            </p>
+          </div>
+
+        </form>
+      </div><!-- /formWrap -->
+
+      <!-- ===== サンクスメッセージ ===== -->
+      <div id="formThanks" class="text-center fade-in">
+        <div class="bg-navy-mid rounded-2xl border border-orange/30 p-10 md:p-14">
+          <div class="w-16 h-16 mx-auto mb-6 bg-orange/15 rounded-full flex items-center justify-center">
+            <svg class="w-8 h-8 text-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+            </svg>
+          </div>
+          <h3 class="text-xl md:text-2xl font-black text-white mb-3">
+            お問い合わせありがとうございます！
+          </h3>
+          <p class="text-sm text-text-sub leading-relaxed mb-8">
+            ご入力いただいたメールアドレス宛に確認メールをお送りしました。<br class="hidden sm:block"/>
+            通常1〜2営業日以内にご連絡いたします。
+          </p>
+          <a href="#hero" class="btn-outline inline-flex items-center gap-2 px-7 py-3 rounded-full text-sm font-bold">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+            </svg>
+            トップに戻る
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-black/50 py-10 border-t border-white/5">
+    <div class="max-w-5xl mx-auto px-4 text-center">
+      <div class="flex items-center justify-center gap-3 mb-2">
+        <div class="w-7 h-7 bg-orange rounded flex items-center justify-center flex-shrink-0">
+          <span class="text-white font-black text-xs">A</span>
+        </div>
+        <span class="text-base font-black tracking-widest text-white">AXIS</span>
+      </div>
+      <p class="text-xs tracking-[0.2em] text-text-sub mb-6">PERSONAL GYM</p>
+      <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-text-sub mb-6">
+        <a href="#troubles" class="hover:text-white transition-colors">お悩み</a>
+        <a href="#reasons"  class="hover:text-white transition-colors">選ばれる理由</a>
+        <a href="#plan"     class="hover:text-white transition-colors">料金プラン</a>
+        <a href="#voice"    class="hover:text-white transition-colors">お客様の声</a>
+        <a href="#trainer"  class="hover:text-white transition-colors">トレーナー</a>
+        <a href="#access"   class="hover:text-white transition-colors">アクセス</a>
+      </nav>
+      <p class="text-xs text-text-sub/50">
+        〒160-0022 東京都新宿区新宿3丁目○○番地 ○○ビル 5F<br/>
+        ☎ 03-1234-5678
+      </p>
+      <p class="mt-6 text-xs text-white/20">© 2024 Personal Gym AXIS. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+
+  <!-- ==================== フォームバリデーション JS ==================== -->
+  <script>
+  (function () {
+
+    // ---- ユーティリティ ----
+
+    function getEl(id) { return document.getElementById(id); }
+
+    function showError(fieldId, errId) {
+      const f = getEl(fieldId);
+      const e = getEl(errId);
+      if (f) { f.classList.add('error'); f.classList.remove('valid'); }
+      if (e) e.classList.add('visible');
+    }
+
+    function clearError(fieldId, errId) {
+      const f = getEl(fieldId);
+      const e = getEl(errId);
+      if (f) { f.classList.remove('error'); f.classList.add('valid'); }
+      if (e) e.classList.remove('visible');
+    }
+
+    function clearErrorOnly(fieldId, errId) {
+      const f = getEl(fieldId);
+      const e = getEl(errId);
+      if (f) { f.classList.remove('error', 'valid'); }
+      if (e) e.classList.remove('visible');
+    }
+
+    // ---- バリデーションルール ----
+
+    function validateName() {
+      const v = getEl('f_name').value.trim();
+      if (!v) { showError('f_name', 'err_name'); return false; }
+      clearError('f_name', 'err_name');
+      return true;
+    }
+
+    function validateTel() {
+      const v = getEl('f_tel').value.trim().replace(/[ー－\-\s]/g, '');
+      const ok = /^(0[0-9]{9,10})$/.test(v);
+      if (!v || !ok) { showError('f_tel', 'err_tel'); return false; }
+      clearError('f_tel', 'err_tel');
+      return true;
+    }
+
+    function validateEmail() {
+      const v = getEl('f_email').value.trim();
+      const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      if (!v || !ok) { showError('f_email', 'err_email'); return false; }
+      clearError('f_email', 'err_email');
+      // Formspree の _replyto にコピー
+      getEl('replytoHidden').value = v;
+      return true;
+    }
+
+    function validateDate() {
+      const v = getEl('f_date').value;
+      if (!v) { clearErrorOnly('f_date', 'err_date'); return true; } // 任意
+      const selected = new Date(v);
+      const today    = new Date();
+      today.setHours(0, 0, 0, 0);
+      if (selected < today) { showError('f_date', 'err_date'); return false; }
+      clearError('f_date', 'err_date');
+      return true;
+    }
+
+    function validateAgree() {
+      const checked = getEl('f_agree').checked;
+      const e = getEl('err_agree');
+      if (!checked) { e.classList.add('visible'); return false; }
+      e.classList.remove('visible');
+      return true;
+    }
+
+    // ---- リアルタイム検証（blur） ----
+
+    getEl('f_name').addEventListener('blur',  validateName);
+    getEl('f_tel').addEventListener('blur',   validateTel);
+    getEl('f_email').addEventListener('blur', validateEmail);
+    getEl('f_date').addEventListener('change', validateDate);
+    getEl('f_agree').addEventListener('change', validateAgree);
+
+    // 入力中にエラーが出ていたら即クリア
+    ['f_name', 'f_tel', 'f_email'].forEach(function (id) {
+      getEl(id).addEventListener('input', function () {
+        this.classList.remove('error');
+        const errId = 'err_' + id.replace('f_', '');
+        const e = getEl(errId);
+        if (e) e.classList.remove('visible');
+      });
+    });
+
+    // ---- フォーム送信 ----
+
+    getEl('contactForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      // 全項目バリデーション
+      const ok = [
+        validateName(),
+        validateTel(),
+        validateEmail(),
+        validateDate(),
+        validateAgree(),
+      ].every(Boolean);
+
+      if (!ok) {
+        // 最初のエラーフィールドにスクロール
+        const firstErr = this.querySelector('.error');
+        if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      // 送信ボタンを loading 状態に
+      const btn = getEl('submitBtn');
+      btn.classList.add('btn-submitting');
+      btn.textContent = '送信中...';
+
+      // エラーバナーを非表示にリセット
+      const errBanner = getEl('submitError');
+      errBanner.classList.remove('visible');
+
+      try {
+        const data = new FormData(this);
+        const res  = await fetch(this.action, {
+          method:  'POST',
+          body:    data,
+          headers: { 'Accept': 'application/json' },
+        });
+
+        if (res.ok) {
+          // 成功：フォームを隠してサンクス表示
+          getEl('formWrap').style.display = 'none';
+          const thanks = getEl('formThanks');
+          thanks.classList.add('visible');
+          thanks.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          // Formspree エラー
+          const body = await res.json().catch(() => ({}));
+          getEl('submitErrorMsg').textContent =
+            (body.errors && body.errors[0] && body.errors[0].message) ||
+            '送信に失敗しました。内容をご確認のうえ、再度お試しください。';
+          errBanner.classList.add('visible');
+          errBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      } catch (err) {
+        getEl('submitErrorMsg').textContent =
+          'ネットワークエラーが発生しました。通信環境をご確認ください。';
+        errBanner.classList.add('visible');
+        errBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } finally {
+        btn.classList.remove('btn-submitting');
+        btn.innerHTML = '<svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg> 送信する';
+      }
+    });
+
+    // ---- 日付の最小値を今日に設定 ----
+    (function () {
+      const d = getEl('f_date');
+      const today = new Date();
+      const y = today.getFullYear();
+      const m = String(today.getMonth() + 1).padStart(2, '0');
+      const day = String(today.getDate()).padStart(2, '0');
+      d.min = y + '-' + m + '-' + day;
+    })();
+
+  })();
+  </script>
+
+  <!-- ==================== JS ==================== -->
+  <script>
+    // モバイルメニュー
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // フェードイン
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
