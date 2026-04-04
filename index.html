@@ -3,859 +3,1386 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hair Salon BLOOM｜渋谷の髪質改善プライベートサロン</title>
-  <meta name="description" content="渋谷駅徒歩3分・完全予約制のプライベートサロン Hair Salon BLOOM。髪質改善トリートメント専門。30〜50代女性に支持される上質なヘアサロンです。" />
-  <meta name="keywords" content="渋谷,美容院,ヘアサロン,髪質改善,完全予約制,プライベートサロン,渋谷区" />
+  <title>cappuccino144 | ハンドメイドアクセサリー</title>
+  <meta name="description" content="レース編みと花モチーフで仕立てた、繊細で可憐なハンドメイドアクセサリー。cappuccino144の世界へようこそ。" />
 
-  <!-- OGP -->
-  <meta property="og:title" content="Hair Salon BLOOM｜渋谷の髪質改善プライベートサロン" />
-  <meta property="og:description" content="渋谷駅徒歩3分・完全予約制のプライベートサロン。あなたの"似合う"を、見つける場所。" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hairsalon-bloom.example.com/" />
-  <meta property="og:image" content="https://placehold.co/1200x630/f5f0eb/8b7355?text=Hair+Salon+BLOOM" />
-  <meta property="og:locale" content="ja_JP" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Hair Salon BLOOM｜渋谷の髪質改善プライベートサロン" />
-  <meta name="twitter:description" content="渋谷駅徒歩3分・完全予約制のプライベートサロン。あなたの"似合う"を、見つける場所。" />
-  <meta name="twitter:image" content="https://placehold.co/1200x630/f5f0eb/8b7355?text=Hair+Salon+BLOOM" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            base:    '#f5f0eb',
-            accent:  '#8b7355',
-            'accent-dark': '#6b5840',
-            'accent-light': '#c4a882',
-            'text-main': '#3d2b1f',
-            'text-sub':  '#7a6855',
-          },
-          fontFamily: {
-            sans: ['"游ゴシック"', '"Yu Gothic"', 'YuGothic', '"Hiragino Kaku Gothic ProN"', 'sans-serif'],
-          },
-        },
-      },
-    }
-  </script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Shippori+Mincho:wght@300;400;500&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet" />
 
   <style>
-    html { scroll-behavior: smooth; }
-    body { background-color: #f5f0eb; color: #3d2b1f; font-family: "游ゴシック", "Yu Gothic", YuGothic, "Hiragino Kaku Gothic ProN", sans-serif; font-weight: 500; }
+    /* ============================
+       CSS Variables & Reset
+    ============================ */
+    :root {
+      --cream:      #FDFAF6;
+      --beige:      #F2EDE8;
+      --rose:       #D4A5A5;
+      --mauve:      #C9B8C4;
+      --text:       #5C5050;
+      --gold:       #C8B89A;
+      --dark:       #3D3535;
+      --rose-light: rgba(212,165,165,0.18);
+      --shadow:     rgba(200,184,154,0.28);
 
-    /* ナビゲーション */
-    .nav-link { transition: color 0.2s; }
-    .nav-link:hover { color: #8b7355; }
+      --font-brand: 'Cormorant Garamond', serif;
+      --font-en:    'EB Garamond', serif;
+      --font-jp-h:  'Shippori Mincho', serif;
+      --font-jp:    'Noto Sans JP', sans-serif;
 
-    /* ヒーロー */
-    .hero-overlay { background: linear-gradient(135deg, rgba(245,240,235,0.82) 0%, rgba(139,115,85,0.28) 100%); }
+      --ease-silk: cubic-bezier(0.4, 0, 0.2, 1);
+    }
 
-    /* セクション見出し */
-    .section-title::after {
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; cursor: none; }
+
+    body {
+      background-color: var(--cream);
+      color: var(--text);
+      font-family: var(--font-jp);
+      font-weight: 300;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    img { display: block; width: 100%; height: auto; object-fit: cover; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ============================
+       SVG Lace Background Pattern
+    ============================ */
+    .lace-bg {
+      position: relative;
+    }
+    .lace-bg::before {
       content: '';
-      display: block;
-      width: 48px;
-      height: 2px;
-      background-color: #8b7355;
-      margin: 12px auto 0;
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cdefs%3E%3Cpattern id='lace' x='0' y='0' width='80' height='80' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='40' cy='40' r='2' fill='none' stroke='%23C8B89A' stroke-width='0.5' opacity='0.4'/%3E%3Ccircle cx='40' cy='40' r='12' fill='none' stroke='%23C8B89A' stroke-width='0.4' opacity='0.25'/%3E%3Ccircle cx='40' cy='40' r='22' fill='none' stroke='%23C8B89A' stroke-width='0.3' opacity='0.15'/%3E%3Cpath d='M40 18 C44 26 52 28 52 28 C44 32 44 40 44 40 C40 32 32 32 32 32 C36 28 36 18 40 18 Z' fill='none' stroke='%23C8B89A' stroke-width='0.5' opacity='0.3'/%3E%3Cpath d='M62 40 C54 44 52 52 52 52 C48 44 40 44 40 44 C48 40 48 32 48 32 C54 36 62 36 62 40 Z' fill='none' stroke='%23C8B89A' stroke-width='0.5' opacity='0.3'/%3E%3Cpath d='M40 62 C36 54 28 52 28 52 C36 48 36 40 36 40 C40 48 48 48 48 48 C44 52 44 62 40 62 Z' fill='none' stroke='%23C8B89A' stroke-width='0.5' opacity='0.3'/%3E%3Cpath d='M18 40 C26 36 28 28 28 28 C32 36 40 36 40 36 C32 40 32 48 32 48 C26 44 18 44 18 40 Z' fill='none' stroke='%23C8B89A' stroke-width='0.5' opacity='0.3'/%3E%3Ccircle cx='0'  cy='0'  r='1.5' fill='%23C8B89A' opacity='0.2'/%3E%3Ccircle cx='80' cy='0'  r='1.5' fill='%23C8B89A' opacity='0.2'/%3E%3Ccircle cx='0'  cy='80' r='1.5' fill='%23C8B89A' opacity='0.2'/%3E%3Ccircle cx='80' cy='80' r='1.5' fill='%23C8B89A' opacity='0.2'/%3E%3Cline x1='0' y1='40' x2='18' y2='40' stroke='%23C8B89A' stroke-width='0.3' opacity='0.2'/%3E%3Cline x1='62' y1='40' x2='80' y2='40' stroke='%23C8B89A' stroke-width='0.3' opacity='0.2'/%3E%3Cline x1='40' y1='0' x2='40' y2='18' stroke='%23C8B89A' stroke-width='0.3' opacity='0.2'/%3E%3Cline x1='40' y1='62' x2='40' y2='80' stroke='%23C8B89A' stroke-width='0.3' opacity='0.2'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='80' height='80' fill='url(%23lace)'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+    .lace-bg > * { position: relative; z-index: 1; }
+
+    /* ============================
+       Custom Cursor
+    ============================ */
+    #cursor {
+      position: fixed;
+      top: 0; left: 0;
+      width: 28px; height: 28px;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.08s var(--ease-silk), opacity 0.3s;
+    }
+    #cursor-dot {
+      position: fixed;
+      top: 0; left: 0;
+      width: 6px; height: 6px;
+      background: var(--rose);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.04s linear;
     }
 
-    /* 悩みカード hover */
-    .trouble-card { transition: transform 0.25s, box-shadow 0.25s; }
-    .trouble-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(139,115,85,0.15); }
-
-    /* 理由セクション 交互レイアウト */
-    .reason-row:nth-child(even) { flex-direction: row-reverse; }
-
-    /* 料金バッジ */
-    .badge-popular {
-      background: linear-gradient(135deg, #8b7355, #c4a882);
-      color: #fff;
-      font-size: 0.65rem;
-      padding: 2px 8px;
-      border-radius: 9999px;
-      white-space: nowrap;
-    }
-
-    /* 星評価 */
-    .star { color: #d4a843; }
-
-    /* CTA ボタン */
-    .btn-primary {
-      background: linear-gradient(135deg, #8b7355, #6b5840);
-      color: #fff;
-      transition: opacity 0.2s, transform 0.2s;
-    }
-    .btn-primary:hover { opacity: 0.88; transform: translateY(-2px); }
-
-    .btn-line {
-      background: #06C755;
-      color: #fff;
-      transition: opacity 0.2s, transform 0.2s;
-    }
-    .btn-line:hover { opacity: 0.88; transform: translateY(-2px); }
-
-    /* テーブル */
-    .menu-table tr:hover td { background-color: rgba(245,240,235,0.9); }
-
-    /* スクロールアニメーション */
-    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
-    .fade-in.visible { opacity: 1; transform: translateY(0); }
-
-    /* Calendly ウィジェットラッパー */
-    .calendly-wrapper {
-      background: #fff;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid rgba(139,115,85,0.18);
-      box-shadow: 0 4px 32px rgba(139,115,85,0.10);
-    }
-    .calendly-inline-widget {
-      width: 100%;
-    }
-    /* Calendly ローディング中のフォールバック表示 */
-    .calendly-fallback {
+    /* ============================
+       Divider Line (floral)
+    ============================ */
+    .divider {
       display: flex;
       align-items: center;
-      justify-content: center;
-      min-height: 200px;
-      color: #7a6855;
-      font-size: 0.875rem;
+      gap: 16px;
+      margin: 56px auto;
+      max-width: 480px;
+      padding: 0 24px;
     }
-    /* 区切り線 */
-    .divider-or {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: #7a6855;
-    }
-    .divider-or::before,
-    .divider-or::after {
+    .divider::before, .divider::after {
       content: '';
       flex: 1;
       height: 1px;
-      background: rgba(139,115,85,0.25);
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+    .divider svg { flex-shrink: 0; }
+
+    /* ============================
+       Section Base
+    ============================ */
+    section { padding: 100px 0; }
+
+    .section-label {
+      font-family: var(--font-en);
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: var(--font-brand);
+      font-style: italic;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ============================
+       Scroll Animation
+    ============================ */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s var(--ease-silk), transform 0.9s var(--ease-silk);
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-in-delay-1 { transition-delay: 0.15s; }
+    .fade-in-delay-2 { transition-delay: 0.3s; }
+    .fade-in-delay-3 { transition-delay: 0.45s; }
+    .fade-in-delay-4 { transition-delay: 0.6s; }
+
+    /* ============================
+       Buttons
+    ============================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 32px;
+      border: 1px solid var(--rose);
+      background: transparent;
+      color: var(--text);
+      font-family: var(--font-en);
+      font-size: 0.9rem;
+      letter-spacing: 0.12em;
+      cursor: none;
+      position: relative;
+      overflow: hidden;
+      transition: color 0.4s var(--ease-silk), border-color 0.4s var(--ease-silk);
+    }
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--rose);
+      transform: translateX(-105%);
+      transition: transform 0.45s var(--ease-silk);
+      z-index: 0;
+    }
+    .btn:hover::before { transform: translateX(0); }
+    .btn:hover { color: #fff; border-color: var(--rose); }
+    .btn span, .btn svg { position: relative; z-index: 1; }
+
+    .btn-dark {
+      border-color: var(--text);
+      color: var(--text);
+    }
+    .btn-dark::before { background: var(--text); }
+
+    /* Petal burst on btn hover */
+    .btn .petals {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .btn .petal {
+      position: absolute;
+      width: 6px; height: 6px;
+      opacity: 0;
+      top: 50%; left: 50%;
+    }
+    .btn:hover .petal { animation: petal-burst 0.6s var(--ease-silk) forwards; }
+    .btn .petal:nth-child(1) { animation-delay: 0s;    --dx: -28px; --dy: -24px; }
+    .btn .petal:nth-child(2) { animation-delay: 0.05s; --dx:  28px; --dy: -24px; }
+    .btn .petal:nth-child(3) { animation-delay: 0.1s;  --dx: -32px; --dy:   8px; }
+    .btn .petal:nth-child(4) { animation-delay: 0.1s;  --dx:  32px; --dy:   8px; }
+    .btn .petal:nth-child(5) { animation-delay: 0.05s; --dx:   0px; --dy: -32px; }
+    .btn .petal:nth-child(6) { animation-delay: 0.15s; --dx:   0px; --dy:  28px; }
+
+    @keyframes petal-burst {
+      0%   { opacity: 1; transform: translate(-50%,-50%) translate(0,0) scale(1) rotate(0deg); }
+      100% { opacity: 0; transform: translate(-50%,-50%) translate(var(--dx), var(--dy)) scale(0.4) rotate(180deg); }
+    }
+
+    /* ============================
+       1. HEADER
+    ============================ */
+    #header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 24px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.4s var(--ease-silk), padding 0.4s var(--ease-silk), box-shadow 0.4s;
+    }
+    #header.scrolled {
+      background: rgba(253,250,246,0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 16px 40px;
+      box-shadow: 0 1px 0 rgba(200,184,154,0.2);
+    }
+
+    .header-logo {
+      font-family: var(--font-brand);
+      font-style: italic;
+      font-size: 1.5rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: var(--text);
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+    .header-nav a {
+      font-family: var(--font-en);
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text);
+      position: relative;
+      cursor: none;
+    }
+    .header-nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0; right: 0;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.3s var(--ease-silk);
+    }
+    .header-nav a:hover::after { transform: scaleX(1); }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: none;
+      padding: 4px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 24px; height: 1px;
+      background: var(--text);
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    /* ============================
+       2. HERO
+    ============================ */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: linear-gradient(150deg, #f5ede6 0%, #f0e8e8 40%, #ede8f2 100%);
+      overflow: hidden;
+      padding: 0;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cdefs%3E%3Cpattern id='lace' x='0' y='0' width='80' height='80' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='40' cy='40' r='2' fill='none' stroke='%23C8B89A' stroke-width='0.5' opacity='0.4'/%3E%3Ccircle cx='40' cy='40' r='12' fill='none' stroke='%23C8B89A' stroke-width='0.4' opacity='0.25'/%3E%3Ccircle cx='40' cy='40' r='22' fill='none' stroke='%23C8B89A' stroke-width='0.3' opacity='0.15'/%3E%3Cpath d='M40 18 C44 26 52 28 52 28 C44 32 44 40 44 40 C40 32 32 32 32 32 C36 28 36 18 40 18 Z' fill='none' stroke='%23C8B89A' stroke-width='0.5' opacity='0.3'/%3E%3Cpath d='M62 40 C54 44 52 52 52 52 C48 44 40 44 40 44 C48 40 48 32 48 32 C54 36 62 36 62 40 Z' fill='none' stroke='%23C8B89A' stroke-width='0.5' opacity='0.3'/%3E%3Cpath d='M40 62 C36 54 28 52 28 52 C36 48 36 40 36 40 C40 48 48 48 48 48 C44 52 44 62 40 62 Z' fill='none' stroke='%23C8B89A' stroke-width='0.5' opacity='0.3'/%3E%3Cpath d='M18 40 C26 36 28 28 28 28 C32 36 40 36 40 36 C32 40 32 48 32 48 C26 44 18 44 18 40 Z' fill='none' stroke='%23C8B89A' stroke-width='0.5' opacity='0.3'/%3E%3Ccircle cx='0' cy='0' r='1.5' fill='%23C8B89A' opacity='0.2'/%3E%3Ccircle cx='80' cy='0' r='1.5' fill='%23C8B89A' opacity='0.2'/%3E%3Ccircle cx='0' cy='80' r='1.5' fill='%23C8B89A' opacity='0.2'/%3E%3Ccircle cx='80' cy='80' r='1.5' fill='%23C8B89A' opacity='0.2'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='80' height='80' fill='url(%23lace)'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    /* Floating petals */
+    .float-petal {
+      position: absolute;
+      opacity: 0;
+      animation: float-down linear infinite;
+      pointer-events: none;
+    }
+    @keyframes float-down {
+      0%   { opacity: 0; transform: translateY(-40px) rotate(0deg); }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.4; }
+      100% { opacity: 0; transform: translateY(100vh) rotate(360deg); }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 80px;
+      max-width: 1100px;
+      width: 100%;
+      padding: 120px 40px 80px;
+    }
+
+    .hero-image {
+      position: relative;
+    }
+    .hero-image img {
+      border-radius: 4px;
+      box-shadow: 8px 16px 48px var(--shadow);
+      height: 580px;
+      object-fit: cover;
+    }
+    .hero-image-frame {
+      position: absolute;
+      inset: -16px;
+      border: 1px solid rgba(200,184,154,0.35);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    .hero-content { text-align: left; }
+
+    .hero-en {
+      font-family: var(--font-en);
+      font-style: italic;
+      font-size: 0.95rem;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeSlideUp 1.2s 0.3s var(--ease-silk) forwards;
+    }
+    .hero-title {
+      font-family: var(--font-jp-h);
+      font-weight: 400;
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      line-height: 1.6;
+      color: var(--text);
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeSlideUp 1.2s 0.6s var(--ease-silk) forwards;
+    }
+    .hero-sub {
+      font-family: var(--font-jp);
+      font-weight: 300;
+      font-size: 0.9rem;
+      color: var(--text);
+      opacity: 0.8;
+      margin-bottom: 48px;
+      line-height: 2;
+      opacity: 0;
+      animation: fadeSlideUp 1.2s 0.9s var(--ease-silk) forwards;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      opacity: 0;
+      animation: fadeSlideUp 1.2s 1.1s var(--ease-silk) forwards;
+    }
+
+    /* brand name hero animation */
+    .hero-brand {
+      font-family: var(--font-brand);
+      font-style: italic;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 300;
+      color: var(--text);
+      letter-spacing: 0.04em;
+      display: block;
+      margin-bottom: 8px;
+      opacity: 0;
+      animation: brandReveal 1.8s 0.1s var(--ease-silk) forwards;
+    }
+    @keyframes brandReveal {
+      0%   { opacity: 0; transform: scale(0.94); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes fadeSlideUp {
+      0%   { opacity: 0; transform: translateY(24px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================
+       3. ABOUT
+    ============================ */
+    #about {
+      background-color: var(--cream);
+    }
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    .about-image {
+      position: relative;
+    }
+    .about-image img {
+      border-radius: 4px;
+      box-shadow: 8px 16px 48px var(--shadow);
+      height: 560px;
+      object-fit: cover;
+    }
+    .about-image::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 60%;
+      height: 60%;
+      border: 1px solid rgba(200,184,154,0.4);
+      border-radius: 4px;
+      z-index: -1;
+    }
+    .about-content { padding: 20px 0; }
+    .about-content .section-title { margin-bottom: 8px; }
+    .about-name {
+      font-family: var(--font-brand);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--gold);
+      margin-bottom: 32px;
+      display: block;
+    }
+    .about-text {
+      font-size: 0.92rem;
+      line-height: 2.2;
+      color: var(--text);
+    }
+    .about-text p + p { margin-top: 20px; }
+
+    /* ============================
+       4. COLLECTION
+    ============================ */
+    #collection {
+      background-color: var(--beige);
+    }
+    .collection-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    .collection-item {
+      cursor: none;
+    }
+    .collection-item:nth-child(2) { margin-top: 40px; }
+    .collection-item:nth-child(5) { margin-top: 24px; }
+    .collection-item:nth-child(6) { margin-top: -20px; }
+
+    .collection-img-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      box-shadow: 4px 8px 28px var(--shadow);
+    }
+    .collection-img-wrap img {
+      transition: transform 0.6s var(--ease-silk);
+    }
+    .collection-img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(212,165,165,0);
+      transition: background 0.5s var(--ease-silk);
+      pointer-events: none;
+    }
+    .collection-item:hover .collection-img-wrap img { transform: scale(1.04); }
+    .collection-item:hover .collection-img-wrap::after { background: rgba(212,165,165,0.18); }
+
+    .collection-name {
+      font-family: var(--font-en);
+      font-style: italic;
+      font-size: 0.85rem;
+      color: var(--text);
+      text-align: center;
+      margin-top: 12px;
+      letter-spacing: 0.06em;
+      opacity: 0.8;
+    }
+
+    .collection-footer {
+      text-align: center;
+      margin-top: 64px;
+    }
+
+    /* ============================
+       5. CONCEPT
+    ============================ */
+    #concept {
+      background-color: var(--beige);
+      padding: 0;
+      overflow: hidden;
+    }
+    .concept-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 560px;
+    }
+    .concept-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 64px;
+      background: var(--cream);
+      position: relative;
+    }
+    .concept-text::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cdefs%3E%3Cpattern id='lace' x='0' y='0' width='80' height='80' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='40' cy='40' r='2' fill='none' stroke='%23C8B89A' stroke-width='0.5' opacity='0.4'/%3E%3Ccircle cx='40' cy='40' r='12' fill='none' stroke='%23C8B89A' stroke-width='0.4' opacity='0.25'/%3E%3Ccircle cx='40' cy='40' r='22' fill='none' stroke='%23C8B89A' stroke-width='0.3' opacity='0.15'/%3E%3Cpath d='M40 18 C44 26 52 28 52 28 C44 32 44 40 44 40 C40 32 32 32 32 32 C36 28 36 18 40 18 Z' fill='none' stroke='%23C8B89A' stroke-width='0.5' opacity='0.3'/%3E%3Cpath d='M62 40 C54 44 52 52 52 52 C48 44 40 44 40 44 C48 40 48 32 48 32 C54 36 62 36 62 40 Z' fill='none' stroke='%23C8B89A' stroke-width='0.5' opacity='0.3'/%3E%3Cpath d='M40 62 C36 54 28 52 28 52 C36 48 36 40 36 40 C40 48 48 48 48 48 C44 52 44 62 40 62 Z' fill='none' stroke='%23C8B89A' stroke-width='0.5' opacity='0.3'/%3E%3Cpath d='M18 40 C26 36 28 28 28 28 C32 36 40 36 40 36 C32 40 32 48 32 48 C26 44 18 44 18 40 Z' fill='none' stroke='%23C8B89A' stroke-width='0.5' opacity='0.3'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='80' height='80' fill='url(%23lace)'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.5;
+    }
+    .concept-text > * { position: relative; z-index: 1; }
+    .concept-quote {
+      font-family: var(--font-brand);
+      font-style: italic;
+      font-size: clamp(1.6rem, 3vw, 2.6rem);
+      font-weight: 300;
+      color: var(--text);
+      line-height: 1.5;
+      margin-bottom: 32px;
+    }
+    .concept-quote span {
+      color: var(--rose);
+    }
+    .concept-desc {
+      font-size: 0.9rem;
+      line-height: 2.2;
+      color: var(--text);
+      opacity: 0.85;
+      max-width: 400px;
+    }
+    .concept-image {
+      position: relative;
+      overflow: hidden;
+    }
+    .concept-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      min-height: 400px;
+    }
+
+    /* ============================
+       6. INSTAGRAM FEED
+    ============================ */
+    #instagram {
+      background-color: var(--cream);
+    }
+    .instagram-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .instagram-handle {
+      font-family: var(--font-brand);
+      font-style: italic;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--text);
+    }
+    .instagram-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 880px;
+      margin: 0 auto 56px;
+      padding: 0 32px;
+    }
+    .ig-item {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 1;
+      border-radius: 2px;
+      cursor: none;
+    }
+    .ig-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease-silk);
+    }
+    .ig-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(212,165,165,0);
+      transition: background 0.4s var(--ease-silk);
+    }
+    .ig-item:hover img { transform: scale(1.06); }
+    .ig-item:hover::after { background: rgba(212,165,165,0.22); }
+
+    .ig-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.4s;
+      z-index: 2;
+    }
+    .ig-item:hover .ig-overlay { opacity: 1; }
+    .ig-overlay svg { filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3)); }
+
+    .instagram-footer { text-align: center; }
+
+    /* ============================
+       7. CONTACT
+    ============================ */
+    #contact {
+      background-color: var(--beige);
+    }
+    .contact-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 32px;
+      text-align: center;
+    }
+    .contact-header { margin-bottom: 48px; }
+    .contact-note {
+      font-family: var(--font-jp-h);
+      font-size: 0.9rem;
+      color: var(--text);
+      opacity: 0.7;
+      margin-top: 16px;
+      line-height: 1.8;
+    }
+
+    .contact-form { text-align: left; }
+    .form-group {
+      margin-bottom: 28px;
+    }
+    .form-group label {
+      display: block;
+      font-family: var(--font-jp-h);
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .form-group label span {
+      font-size: 0.7rem;
+      color: var(--rose);
+      margin-left: 6px;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      background: rgba(253,250,246,0.8);
+      border: 1px solid rgba(200,184,154,0.4);
+      border-radius: 2px;
+      font-family: var(--font-jp);
+      font-weight: 300;
+      font-size: 0.9rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      cursor: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 3px rgba(212,165,165,0.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 160px; }
+
+    .form-submit {
+      text-align: center;
+      margin-top: 40px;
+    }
+    .btn-submit {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 48px;
+      background: transparent;
+      border: 1px solid var(--rose);
+      color: var(--text);
+      font-family: var(--font-en);
+      font-size: 0.9rem;
+      letter-spacing: 0.18em;
+      cursor: none;
+      position: relative;
+      overflow: hidden;
+      transition: color 0.4s var(--ease-silk);
+    }
+    .btn-submit::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--rose);
+      transform: translateX(-105%);
+      transition: transform 0.45s var(--ease-silk);
+    }
+    .btn-submit:hover::before { transform: translateX(0); }
+    .btn-submit:hover { color: #fff; }
+    .btn-submit span { position: relative; z-index: 1; }
+
+    /* ============================
+       8. FOOTER
+    ============================ */
+    #footer {
+      background-color: var(--dark);
+      padding: 64px 40px 40px;
+    }
+    .footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: start;
+      gap: 40px;
+    }
+    .footer-logo {
+      font-family: var(--font-brand);
+      font-style: italic;
+      font-size: 1.6rem;
+      color: #f5f0ec;
+      letter-spacing: 0.06em;
+    }
+    .footer-logo-sub {
+      font-family: var(--font-en);
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
+    .footer-nav {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .footer-nav a {
+      font-family: var(--font-en);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245,240,236,0.7);
+      cursor: none;
+      transition: color 0.3s;
+    }
+    .footer-nav a:hover { color: var(--gold); }
+    .footer-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 20px;
+    }
+    .footer-sns {
+      display: flex;
+      gap: 20px;
+    }
+    .footer-sns a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px; height: 40px;
+      border: 1px solid rgba(200,184,154,0.35);
+      border-radius: 50%;
+      color: rgba(245,240,236,0.7);
+      cursor: none;
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .footer-sns a:hover { border-color: var(--gold); color: var(--gold); }
+    .footer-copy {
+      font-family: var(--font-en);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: rgba(245,240,236,0.4);
+    }
+    .footer-divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(200,184,154,0.3), transparent);
+      margin-top: 48px;
+    }
+
+    /* ============================
+       RESPONSIVE
+    ============================ */
+    @media (max-width: 1024px) {
+      .collection-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .collection-item:nth-child(4) { display: none; }
+      .collection-item:nth-child(7) { display: none; }
+      .collection-item:nth-child(8) { display: none; }
+      .collection-item:nth-child(2) { margin-top: 32px; }
+    }
+
+    @media (max-width: 768px) {
+      section { padding: 72px 0; }
+
+      #header { padding: 20px 24px; }
+      #header.scrolled { padding: 14px 24px; }
+
+      .header-nav {
+        position: fixed;
+        inset: 0;
+        background: rgba(253,250,246,0.97);
+        flex-direction: column;
+        justify-content: center;
+        gap: 32px;
+        transform: translateX(100%);
+        transition: transform 0.4s var(--ease-silk);
+        z-index: 999;
+      }
+      .header-nav.open { transform: translateX(0); }
+      .header-nav a { font-size: 1rem; letter-spacing: 0.2em; }
+      .nav-toggle { display: flex; z-index: 1001; position: relative; }
+      .nav-toggle.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+      .nav-toggle.open span:nth-child(2) { opacity: 0; }
+      .nav-toggle.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        padding: 100px 24px 60px;
+        gap: 48px;
+        text-align: center;
+      }
+      .hero-image img { height: 380px; }
+      .hero-cta { justify-content: center; }
+
+      .about-inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+        padding: 0 24px;
+      }
+      .about-image img { height: 380px; }
+      .about-image::after { display: none; }
+
+      .collection-grid {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 0 24px;
+        gap: 16px;
+      }
+      .collection-item:nth-child(2) { margin-top: 0; }
+      .collection-item:nth-child(5) { margin-top: 0; }
+      .collection-item:nth-child(6) { margin-top: 0; }
+      .collection-item:nth-child(3) { display: none; }
+      .collection-item:nth-child(4) { display: block; }
+
+      .concept-inner { grid-template-columns: 1fr; }
+      .concept-text { padding: 60px 32px; }
+      .concept-image img { min-height: 280px; }
+
+      .instagram-grid {
+        padding: 0 24px;
+        gap: 8px;
+      }
+
+      .contact-inner { padding: 0 24px; }
+
+      .footer-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .footer-right { align-items: center; }
+      .footer-nav { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-image img { height: 300px; }
+      .btn { padding: 12px 24px; font-size: 0.82rem; }
+      .collection-grid { grid-template-columns: repeat(2, 1fr); }
+      .concept-text { padding: 48px 24px; }
+      .concept-quote { font-size: 1.4rem; }
+    }
+
+    /* ============================
+       Scroll indicator
+    ============================ */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      z-index: 2;
+      animation: fadeSlideUp 1.2s 1.6s var(--ease-silk) forwards;
+      opacity: 0;
+    }
+    .scroll-indicator span {
+      font-family: var(--font-en);
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scroll-pulse 2s ease-in-out infinite;
+    }
+    @keyframes scroll-pulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50%       { opacity: 1; transform: scaleY(1.2); transform-origin: top; }
     }
   </style>
 </head>
+<body>
 
-<body class="antialiased">
+  <!-- Custom Cursor -->
+  <div id="cursor">
+    <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="14" cy="9"  rx="3.5" ry="6" fill="#D4A5A5" opacity="0.8" transform="rotate(0   14 14)"/>
+      <ellipse cx="14" cy="9"  rx="3.5" ry="6" fill="#D4A5A5" opacity="0.8" transform="rotate(60  14 14)"/>
+      <ellipse cx="14" cy="9"  rx="3.5" ry="6" fill="#D4A5A5" opacity="0.8" transform="rotate(120 14 14)"/>
+      <ellipse cx="14" cy="9"  rx="3.5" ry="6" fill="#C9B8C4" opacity="0.8" transform="rotate(180 14 14)"/>
+      <ellipse cx="14" cy="9"  rx="3.5" ry="6" fill="#C9B8C4" opacity="0.8" transform="rotate(240 14 14)"/>
+      <ellipse cx="14" cy="9"  rx="3.5" ry="6" fill="#C9B8C4" opacity="0.8" transform="rotate(300 14 14)"/>
+      <circle cx="14" cy="14" r="2.5" fill="#C8B89A"/>
+    </svg>
+  </div>
+  <div id="cursor-dot"></div>
 
-  <!-- ===================== HEADER / NAV ===================== -->
-  <header class="fixed top-0 left-0 right-0 z-50 bg-base/90 backdrop-blur-sm border-b border-accent-light/30 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-      <a href="#" class="flex flex-col leading-tight">
-        <span class="text-xl font-bold tracking-widest text-accent-dark">BLOOM</span>
-        <span class="text-[10px] tracking-[0.2em] text-text-sub">HAIR SALON</span>
-      </a>
-      <!-- PC ナビ -->
-      <nav class="hidden md:flex items-center gap-6 text-sm text-text-sub">
-        <a href="#troubles" class="nav-link">お悩み</a>
-        <a href="#reasons"  class="nav-link">選ばれる理由</a>
-        <a href="#menu"     class="nav-link">メニュー</a>
-        <a href="#voice"    class="nav-link">お客様の声</a>
-        <a href="#stylist"  class="nav-link">スタイリスト</a>
-        <a href="#access"   class="nav-link">アクセス</a>
-        <a href="#booking" class="btn-primary text-xs px-4 py-2 rounded-full font-bold ml-2">
-          ご予約
-        </a>
-      </nav>
-      <!-- モバイル メニューボタン -->
-      <button id="menuBtn" class="md:hidden text-accent p-2" aria-label="メニューを開く">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
-      </button>
-    </div>
-    <!-- モバイル ドロワー -->
-    <div id="mobileMenu" class="hidden md:hidden bg-base border-t border-accent-light/30 px-4 pb-4">
-      <nav class="flex flex-col gap-3 pt-3 text-sm text-text-sub">
-        <a href="#troubles" class="nav-link py-1 border-b border-accent-light/20">お悩み</a>
-        <a href="#reasons"  class="nav-link py-1 border-b border-accent-light/20">選ばれる理由</a>
-        <a href="#menu"     class="nav-link py-1 border-b border-accent-light/20">メニュー</a>
-        <a href="#voice"    class="nav-link py-1 border-b border-accent-light/20">お客様の声</a>
-        <a href="#stylist"  class="nav-link py-1 border-b border-accent-light/20">スタイリスト</a>
-        <a href="#access"   class="nav-link py-1 border-b border-accent-light/20">アクセス</a>
-        <a href="#booking"  class="btn-primary text-center py-2 rounded-full font-bold mt-2">ご予約</a>
-      </nav>
-    </div>
+  <!-- ============================
+       HEADER
+  ============================ -->
+  <header id="header">
+    <a href="#" class="header-logo">cappuccino144</a>
+    <nav class="header-nav" id="nav">
+      <a href="#about">About</a>
+      <a href="#collection">Collection</a>
+      <a href="https://www.instagram.com/cappuccino144" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://minne.com/@cappuccino14" target="_blank" rel="noopener">minne</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="メニュー">
+      <span></span><span></span><span></span>
+    </button>
   </header>
 
-
-  <!-- ===================== 1. HERO ===================== -->
-  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
-    <!-- 背景画像 -->
-    <img
-      src="https://placehold.co/1600x900/d6ccc2/8b7355?text=Hair+Salon+BLOOM"
-      alt="Hair Salon BLOOMのサロン内装"
-      class="absolute inset-0 w-full h-full object-cover"
-    />
-    <!-- オーバーレイ -->
-    <div class="hero-overlay absolute inset-0"></div>
-
-    <!-- コンテンツ -->
-    <div class="relative z-10 text-center px-6 max-w-3xl mx-auto">
-      <p class="text-xs md:text-sm tracking-[0.3em] text-accent mb-4 uppercase">Hair Salon BLOOM</p>
-      <h1 class="text-3xl md:text-5xl lg:text-6xl font-bold text-text-main leading-tight mb-6">
-        あなたの<span class="text-accent">"似合う"</span>を、<br class="hidden sm:block"/>見つける場所
-      </h1>
-      <p class="text-sm md:text-base text-text-sub mb-10 tracking-wide">
-        渋谷駅徒歩3分・完全予約制のプライベートサロン
-      </p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a
-          href="tel:0312345678"
-          class="btn-primary inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-base font-bold shadow-lg"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
-          </svg>
-          03-1234-5678
-        </a>
-        <a
-          href="#menu"
-          class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-base font-bold border-2 border-accent text-accent hover:bg-accent hover:text-white transition-colors"
-        >
-          メニューを見る
-        </a>
-      </div>
-      <!-- スクロール促し -->
-      <div class="mt-16 animate-bounce">
-        <svg class="w-6 h-6 mx-auto text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-        </svg>
-      </div>
+  <!-- ============================
+       HERO
+  ============================ -->
+  <section id="hero">
+    <!-- Floating petals -->
+    <div class="float-petal" style="left:8%; animation-duration:12s; animation-delay:0s; font-size:14px;">
+      <svg width="12" height="14" viewBox="0 0 12 14"><ellipse cx="6" cy="7" rx="4" ry="6" fill="#D4A5A5" opacity="0.5"/></svg>
     </div>
-  </section>
+    <div class="float-petal" style="left:22%; animation-duration:15s; animation-delay:2s; font-size:10px;">
+      <svg width="9" height="11" viewBox="0 0 9 11"><ellipse cx="4.5" cy="5.5" rx="3" ry="4.5" fill="#C9B8C4" opacity="0.45"/></svg>
+    </div>
+    <div class="float-petal" style="left:55%; animation-duration:11s; animation-delay:4s;">
+      <svg width="11" height="13" viewBox="0 0 11 13"><ellipse cx="5.5" cy="6.5" rx="3.5" ry="5.5" fill="#D4A5A5" opacity="0.4"/></svg>
+    </div>
+    <div class="float-petal" style="left:72%; animation-duration:14s; animation-delay:1s;">
+      <svg width="8" height="10" viewBox="0 0 8 10"><ellipse cx="4" cy="5" rx="2.5" ry="4" fill="#C8B89A" opacity="0.5"/></svg>
+    </div>
+    <div class="float-petal" style="left:87%; animation-duration:13s; animation-delay:3s;">
+      <svg width="10" height="12" viewBox="0 0 10 12"><ellipse cx="5" cy="6" rx="3" ry="5" fill="#C9B8C4" opacity="0.4"/></svg>
+    </div>
+    <div class="float-petal" style="left:40%; animation-duration:16s; animation-delay:6s;">
+      <svg width="7" height="9" viewBox="0 0 7 9"><ellipse cx="3.5" cy="4.5" rx="2" ry="3.5" fill="#D4A5A5" opacity="0.45"/></svg>
+    </div>
 
-
-  <!-- ===================== 2. お悩み ===================== -->
-  <section id="troubles" class="py-20 md:py-28 bg-white">
-    <div class="max-w-5xl mx-auto px-4">
-      <div class="text-center mb-14 fade-in">
-        <p class="text-xs tracking-[0.3em] text-accent mb-2 uppercase">Troubles</p>
-        <h2 class="text-2xl md:text-3xl font-bold text-text-main section-title">
-          こんなお悩みありませんか？
-        </h2>
+    <div class="hero-inner">
+      <div class="hero-image fade-in">
+        <div class="hero-image-frame"></div>
+        <img src="Picture/brand-logo.jpg" alt="cappuccino144 アクセサリーイメージ" />
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-        <!-- 悩み1 -->
-        <div class="trouble-card bg-base rounded-2xl p-8 text-center shadow-sm fade-in">
-          <div class="w-16 h-16 mx-auto mb-5 flex items-center justify-center bg-accent/10 rounded-full">
-            <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
-            </svg>
-          </div>
-          <h3 class="text-lg font-bold text-text-main mb-3">髪のパサつきが気になる</h3>
-          <p class="text-sm text-text-sub leading-relaxed">
-            カラーやパーマのくり返しで、髪がゴワゴワ・パサパサに。トリートメントしてもすぐ元に戻ってしまう…
-          </p>
-        </div>
-
-        <!-- 悩み2 -->
-        <div class="trouble-card bg-base rounded-2xl p-8 text-center shadow-sm fade-in">
-          <div class="w-16 h-16 mx-auto mb-5 flex items-center justify-center bg-accent/10 rounded-full">
-            <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                d="M15 12a3 3 0 11-6 0 3 3 0 016 0zm-9 0a9 9 0 1118 0A9 9 0 016 12z"/>
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                d="M12 8v4m0 4h.01"/>
-            </svg>
-          </div>
-          <h3 class="text-lg font-bold text-text-main mb-3">白髪が目立ってきた</h3>
-          <p class="text-sm text-text-sub leading-relaxed">
-            生え際や分け目の白髪が気になりはじめた。でも毎回のカラーで髪がさらに傷んでしまうのが心配…
-          </p>
-        </div>
-
-        <!-- 悩み3 -->
-        <div class="trouble-card bg-base rounded-2xl p-8 text-center shadow-sm fade-in">
-          <div class="w-16 h-16 mx-auto mb-5 flex items-center justify-center bg-accent/10 rounded-full">
-            <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
-            </svg>
-          </div>
-          <h3 class="text-lg font-bold text-text-main mb-3">スタイリングが決まらない</h3>
-          <p class="text-sm text-text-sub leading-relaxed">
-            サロンで仕上げてもらうと綺麗なのに、家でやるとなぜかまとまらない。毎朝のスタイリングが憂鬱…
-          </p>
-        </div>
-
-      </div>
-
-      <!-- 解決メッセージ -->
-      <div class="mt-12 text-center fade-in">
-        <div class="inline-block bg-accent/10 border border-accent/20 rounded-2xl px-8 py-6 max-w-xl">
-          <p class="text-base md:text-lg font-bold text-accent-dark leading-relaxed">
-            BLOOMでは、そのお悩みをひとつひとつ丁寧にヒアリングし、<br class="hidden sm:block"/>
-            あなた専用のケアプランをご提案します。
-          </p>
+      <div class="hero-content">
+        <span class="hero-brand">cappuccino144</span>
+        <p class="hero-en">Handmade with Love</p>
+        <h1 class="hero-title">指先から生まれる、<br>小さな花の物語。</h1>
+        <p class="hero-sub">レース編みと花モチーフで仕立てた、<br>あなただけのアクセサリー。</p>
+        <div class="hero-cta">
+          <a href="https://www.instagram.com/cappuccino144" target="_blank" rel="noopener" class="btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            <span>Instagramを見る</span>
+            <div class="petals">
+              <svg class="petal" viewBox="0 0 6 6"><ellipse cx="3" cy="3" rx="2" ry="2.8" fill="#fff" opacity="0.8"/></svg>
+              <svg class="petal" viewBox="0 0 6 6"><ellipse cx="3" cy="3" rx="2" ry="2.8" fill="#fff" opacity="0.8"/></svg>
+              <svg class="petal" viewBox="0 0 6 6"><ellipse cx="3" cy="3" rx="2" ry="2.8" fill="#fff" opacity="0.8"/></svg>
+              <svg class="petal" viewBox="0 0 6 6"><ellipse cx="3" cy="3" rx="2" ry="2.8" fill="#fff" opacity="0.8"/></svg>
+              <svg class="petal" viewBox="0 0 6 6"><ellipse cx="3" cy="3" rx="2" ry="2.8" fill="#fff" opacity="0.8"/></svg>
+              <svg class="petal" viewBox="0 0 6 6"><ellipse cx="3" cy="3" rx="2" ry="2.8" fill="#fff" opacity="0.8"/></svg>
+            </div>
+          </a>
+          <a href="https://minne.com/@cappuccino14" target="_blank" rel="noopener" class="btn btn-dark">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 3l-4 4-4-4"/></svg>
+            <span>minneで購入する</span>
+            <div class="petals">
+              <svg class="petal" viewBox="0 0 6 6"><ellipse cx="3" cy="3" rx="2" ry="2.8" fill="#D4A5A5" opacity="0.9"/></svg>
+              <svg class="petal" viewBox="0 0 6 6"><ellipse cx="3" cy="3" rx="2" ry="2.8" fill="#D4A5A5" opacity="0.9"/></svg>
+              <svg class="petal" viewBox="0 0 6 6"><ellipse cx="3" cy="3" rx="2" ry="2.8" fill="#D4A5A5" opacity="0.9"/></svg>
+              <svg class="petal" viewBox="0 0 6 6"><ellipse cx="3" cy="3" rx="2" ry="2.8" fill="#D4A5A5" opacity="0.9"/></svg>
+              <svg class="petal" viewBox="0 0 6 6"><ellipse cx="3" cy="3" rx="2" ry="2.8" fill="#D4A5A5" opacity="0.9"/></svg>
+              <svg class="petal" viewBox="0 0 6 6"><ellipse cx="3" cy="3" rx="2" ry="2.8" fill="#D4A5A5" opacity="0.9"/></svg>
+            </div>
+          </a>
         </div>
       </div>
     </div>
-  </section>
 
-
-  <!-- ===================== 3. 選ばれる3つの理由 ===================== -->
-  <section id="reasons" class="py-20 md:py-28 bg-base">
-    <div class="max-w-5xl mx-auto px-4">
-      <div class="text-center mb-14 fade-in">
-        <p class="text-xs tracking-[0.3em] text-accent mb-2 uppercase">Why Choose Us</p>
-        <h2 class="text-2xl md:text-3xl font-bold text-text-main section-title">
-          当サロンが選ばれる3つの理由
-        </h2>
-      </div>
-
-      <div class="flex flex-col gap-16">
-
-        <!-- 理由1 -->
-        <div class="reason-row flex flex-col md:flex-row items-center gap-8 md:gap-12 fade-in">
-          <div class="md:w-1/2">
-            <img
-              src="https://placehold.co/600x400/e8ddd4/8b7355?text=Private+Salon"
-              alt="完全個室のプライベートサロン"
-              class="w-full rounded-2xl shadow-md object-cover aspect-[3/2]"
-            />
-          </div>
-          <div class="md:w-1/2">
-            <p class="text-4xl font-bold text-accent/20 mb-2 leading-none">01</p>
-            <h3 class="text-xl md:text-2xl font-bold text-text-main mb-4">完全個室のプライベートサロン</h3>
-            <p class="text-sm md:text-base text-text-sub leading-relaxed">
-              他のお客様と顔を合わせない完全個室制を採用。周りの目を気にせず、ゆったりとした贅沢な時間をお過ごしいただけます。忙しい日常から離れ、自分だけの特別なひとときを。
-            </p>
-          </div>
-        </div>
-
-        <!-- 理由2 -->
-        <div class="reason-row flex flex-col md:flex-row items-center gap-8 md:gap-12 fade-in">
-          <div class="md:w-1/2">
-            <img
-              src="https://placehold.co/600x400/ddd4cc/8b7355?text=Hair+Treatment"
-              alt="髪質改善トリートメント"
-              class="w-full rounded-2xl shadow-md object-cover aspect-[3/2]"
-            />
-          </div>
-          <div class="md:w-1/2">
-            <p class="text-4xl font-bold text-accent/20 mb-2 leading-none">02</p>
-            <h3 class="text-xl md:text-2xl font-bold text-text-main mb-4">髪質改善トリートメント専門技術</h3>
-            <p class="text-sm md:text-base text-text-sub leading-relaxed">
-              サロン専売品と独自の技術で、ダメージを補修しながら本来の美しさを引き出す髪質改善トリートメントを提供。一度体験すれば、その違いを実感していただけます。
-            </p>
-          </div>
-        </div>
-
-        <!-- 理由3 -->
-        <div class="reason-row flex flex-col md:flex-row items-center gap-8 md:gap-12 fade-in">
-          <div class="md:w-1/2">
-            <img
-              src="https://placehold.co/600x400/ece5dd/8b7355?text=Consultation"
-              alt="丁寧なカウンセリング"
-              class="w-full rounded-2xl shadow-md object-cover aspect-[3/2]"
-            />
-          </div>
-          <div class="md:w-1/2">
-            <p class="text-4xl font-bold text-accent/20 mb-2 leading-none">03</p>
-            <h3 class="text-xl md:text-2xl font-bold text-text-main mb-4">徹底した丁寧なカウンセリング</h3>
-            <p class="text-sm md:text-base text-text-sub leading-relaxed">
-              施術前に必ず20分以上のカウンセリングを実施。髪の状態・生活習慣・理想のスタイルを細かくヒアリングし、その方だけに合った施術プランをご提案します。
-            </p>
-          </div>
-        </div>
-
-      </div>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
     </div>
   </section>
 
-
-  <!-- ===================== 4. メニュー・料金 ===================== -->
-  <section id="menu" class="py-20 md:py-28 bg-white">
-    <div class="max-w-4xl mx-auto px-4">
-      <div class="text-center mb-14 fade-in">
-        <p class="text-xs tracking-[0.3em] text-accent mb-2 uppercase">Menu &amp; Price</p>
-        <h2 class="text-2xl md:text-3xl font-bold text-text-main section-title">
-          メニュー・料金表
-        </h2>
-        <p class="mt-6 text-sm text-text-sub">表示価格はすべて税込です</p>
+  <!-- ============================
+       ABOUT
+  ============================ -->
+  <section id="about" class="lace-bg">
+    <div class="about-inner">
+      <div class="about-image fade-in">
+        <img src="Picture/about.jpg" alt="ブランドイメージ" />
       </div>
-
-      <!-- テーブル（PC） -->
-      <div class="hidden md:block fade-in overflow-hidden rounded-2xl shadow-md border border-accent-light/20">
-        <table class="menu-table w-full text-sm">
-          <thead>
-            <tr class="bg-accent text-white">
-              <th class="text-left px-6 py-4 font-bold">メニュー</th>
-              <th class="text-left px-6 py-4 font-bold">内容</th>
-              <th class="text-right px-6 py-4 font-bold">料金</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-accent-light/20">
-            <tr>
-              <td class="px-6 py-4 font-bold text-text-main">カット</td>
-              <td class="px-6 py-4 text-text-sub">シャンプー・ブロー込み。丁寧なカウンセリング付き</td>
-              <td class="px-6 py-4 text-right font-bold text-accent-dark">¥6,600</td>
-            </tr>
-            <tr class="bg-accent/5">
-              <td class="px-6 py-4">
-                <div class="flex items-center gap-2 font-bold text-text-main">
-                  カット＋カラー
-                  <span class="badge-popular">人気No.1</span>
-                </div>
-              </td>
-              <td class="px-6 py-4 text-text-sub">白髪染め・おしゃれ染め対応。頭皮に優しい低刺激カラー使用</td>
-              <td class="px-6 py-4 text-right font-bold text-accent-dark">¥13,200</td>
-            </tr>
-            <tr>
-              <td class="px-6 py-4 font-bold text-text-main">カラーのみ</td>
-              <td class="px-6 py-4 text-text-sub">リタッチ～全体カラー。ダメージレスな処方</td>
-              <td class="px-6 py-4 text-right font-bold text-accent-dark">¥8,800</td>
-            </tr>
-            <tr class="bg-accent/5">
-              <td class="px-6 py-4 font-bold text-text-main">髪質改善トリートメント</td>
-              <td class="px-6 py-4 text-text-sub">当サロン自慢のメインメニュー。約90分の集中ケア</td>
-              <td class="px-6 py-4 text-right font-bold text-accent-dark">¥16,500</td>
-            </tr>
-            <tr>
-              <td class="px-6 py-4 font-bold text-text-main">カット＋髪質改善トリートメント</td>
-              <td class="px-6 py-4 text-text-sub">セットでお得。約120分の贅沢コース</td>
-              <td class="px-6 py-4 text-right font-bold text-accent-dark">¥20,900</td>
-            </tr>
-            <tr class="bg-accent/5">
-              <td class="px-6 py-4 font-bold text-text-main">ヘッドスパ</td>
-              <td class="px-6 py-4 text-text-sub">頭皮クレンジング＋マッサージ 60分</td>
-              <td class="px-6 py-4 text-right font-bold text-accent-dark">¥8,800</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="about-content fade-in fade-in-delay-2">
+        <span class="section-label">Our Story</span>
+        <h2 class="section-title">About</h2>
+        <span class="about-name">cappuccino144</span>
+        <div class="about-text">
+          <p>ひとつひとつ、手で編む。</p>
+          <p>cappuccino144は、レース編みと花モチーフを中心に<br>繊細で可愛らしいハンドメイドアクセサリーを制作しています。</p>
+          <p>カフェのカップから立ち上る湯気のように、<br>あなたの日常にやさしく溶け込む作品を届けたい。</p>
+        </div>
       </div>
+    </div>
 
-      <!-- カード（スマホ） -->
-      <div class="md:hidden flex flex-col gap-4 fade-in">
-
-        <div class="bg-base rounded-xl p-5 shadow-sm border border-accent-light/20">
-          <div class="flex justify-between items-start">
-            <p class="font-bold text-text-main">カット</p>
-            <p class="font-bold text-accent-dark">¥6,600</p>
-          </div>
-          <p class="text-xs text-text-sub mt-1">シャンプー・ブロー込み。丁寧なカウンセリング付き</p>
-        </div>
-
-        <div class="bg-accent/5 rounded-xl p-5 shadow-sm border border-accent/20">
-          <div class="flex justify-between items-start gap-2">
-            <div class="flex items-center gap-2 flex-wrap">
-              <p class="font-bold text-text-main">カット＋カラー</p>
-              <span class="badge-popular">人気No.1</span>
-            </div>
-            <p class="font-bold text-accent-dark whitespace-nowrap">¥13,200</p>
-          </div>
-          <p class="text-xs text-text-sub mt-1">白髪染め・おしゃれ染め対応。頭皮に優しい低刺激カラー使用</p>
-        </div>
-
-        <div class="bg-base rounded-xl p-5 shadow-sm border border-accent-light/20">
-          <div class="flex justify-between items-start">
-            <p class="font-bold text-text-main">カラーのみ</p>
-            <p class="font-bold text-accent-dark">¥8,800</p>
-          </div>
-          <p class="text-xs text-text-sub mt-1">リタッチ～全体カラー。ダメージレスな処方</p>
-        </div>
-
-        <div class="bg-accent/5 rounded-xl p-5 shadow-sm border border-accent/20">
-          <div class="flex justify-between items-start">
-            <p class="font-bold text-text-main">髪質改善トリートメント</p>
-            <p class="font-bold text-accent-dark">¥16,500</p>
-          </div>
-          <p class="text-xs text-text-sub mt-1">当サロン自慢のメインメニュー。約90分の集中ケア</p>
-        </div>
-
-        <div class="bg-base rounded-xl p-5 shadow-sm border border-accent-light/20">
-          <div class="flex justify-between items-start">
-            <p class="font-bold text-text-main">カット＋髪質改善トリートメント</p>
-            <p class="font-bold text-accent-dark">¥20,900</p>
-          </div>
-          <p class="text-xs text-text-sub mt-1">セットでお得。約120分の贅沢コース</p>
-        </div>
-
-        <div class="bg-base rounded-xl p-5 shadow-sm border border-accent-light/20">
-          <div class="flex justify-between items-start">
-            <p class="font-bold text-text-main">ヘッドスパ</p>
-            <p class="font-bold text-accent-dark">¥8,800</p>
-          </div>
-          <p class="text-xs text-text-sub mt-1">頭皮クレンジング＋マッサージ 60分</p>
-        </div>
-
-      </div>
-
-      <p class="mt-6 text-xs text-text-sub text-center fade-in">
-        ※ 髪の長さ・状態によって料金が異なる場合があります。詳しくはお問い合わせください。
-      </p>
+    <!-- Divider -->
+    <div class="divider fade-in">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2C13.5 6 18 6.5 18 6.5C14 8.5 14 12 14 12C12 8 10 8 10 8C10 4 12 2 12 2Z" fill="#C8B89A" opacity="0.6"/>
+        <path d="M22 12C18 13.5 17.5 18 17.5 18C15.5 14 12 14 12 14C16 12 16 10 16 10C20 10 22 12 22 12Z" fill="#C8B89A" opacity="0.6"/>
+        <path d="M12 22C10.5 18 6 17.5 6 17.5C10 15.5 10 12 10 12C12 16 14 16 14 16C14 20 12 22 12 22Z" fill="#C8B89A" opacity="0.6"/>
+        <path d="M2 12C6 10.5 6.5 6 6.5 6C8.5 10 12 10 12 10C8 12 8 14 8 14C4 14 2 12 2 12Z" fill="#C8B89A" opacity="0.6"/>
+        <circle cx="12" cy="12" r="2" fill="#C8B89A" opacity="0.8"/>
+      </svg>
     </div>
   </section>
 
-
-  <!-- ===================== 5. お客様の声 ===================== -->
-  <section id="voice" class="py-20 md:py-28 bg-base">
-    <div class="max-w-5xl mx-auto px-4">
-      <div class="text-center mb-14 fade-in">
-        <p class="text-xs tracking-[0.3em] text-accent mb-2 uppercase">Voice</p>
-        <h2 class="text-2xl md:text-3xl font-bold text-text-main section-title">
-          お客様の声
-        </h2>
+  <!-- ============================
+       COLLECTION
+  ============================ -->
+  <section id="collection">
+    <div class="collection-header container fade-in">
+      <span class="section-label">Handmade Jewelry</span>
+      <h2 class="section-title">Collection</h2>
+    </div>
+    <div class="collection-grid">
+      <div class="collection-item fade-in fade-in-delay-1">
+        <div class="collection-img-wrap">
+          <img src="https://picsum.photos/400/500?random=5" alt="flower lace ring" loading="lazy" />
+        </div>
+        <p class="collection-name">flower lace ring</p>
       </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-        <!-- 声1 -->
-        <div class="bg-white rounded-2xl p-7 shadow-sm fade-in flex flex-col">
-          <div class="flex gap-0.5 mb-4">
-            <span class="star text-xl">★</span>
-            <span class="star text-xl">★</span>
-            <span class="star text-xl">★</span>
-            <span class="star text-xl">★</span>
-            <span class="star text-xl">★</span>
-          </div>
-          <p class="text-sm text-text-sub leading-relaxed flex-1">
-            「髪質改善トリートメントを受けてから、毎朝のスタイリングが楽になりました！サロンを出るときのツヤ感が本当に別物。担当の方が髪の状態を細かく見てくれて安心感がありました。」
-          </p>
-          <div class="mt-5 pt-4 border-t border-accent-light/30 flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center text-accent font-bold text-sm flex-shrink-0">M</div>
-            <div>
-              <p class="text-xs font-bold text-text-main">M.K さん</p>
-              <p class="text-xs text-text-sub">40代・会社員</p>
-            </div>
-          </div>
+      <div class="collection-item fade-in fade-in-delay-2">
+        <div class="collection-img-wrap">
+          <img src="https://picsum.photos/400/480?random=6" alt="petal earrings" loading="lazy" />
         </div>
-
-        <!-- 声2 -->
-        <div class="bg-white rounded-2xl p-7 shadow-sm fade-in flex flex-col">
-          <div class="flex gap-0.5 mb-4">
-            <span class="star text-xl">★</span>
-            <span class="star text-xl">★</span>
-            <span class="star text-xl">★</span>
-            <span class="star text-xl">★</span>
-            <span class="star text-xl">★</span>
-          </div>
-          <p class="text-sm text-text-sub leading-relaxed flex-1">
-            「完全個室なので、子育て中の自分には本当に嬉しい。他のお客様に気を遣わず、久しぶりに自分だけの時間を過ごせました。白髪カラーも自然で若々しく仕上げてもらえて大満足です。」
-          </p>
-          <div class="mt-5 pt-4 border-t border-accent-light/30 flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center text-accent font-bold text-sm flex-shrink-0">Y</div>
-            <div>
-              <p class="text-xs font-bold text-text-main">Y.T さん</p>
-              <p class="text-xs text-text-sub">45代・主婦</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 声3 -->
-        <div class="bg-white rounded-2xl p-7 shadow-sm fade-in flex flex-col">
-          <div class="flex gap-0.5 mb-4">
-            <span class="star text-xl">★</span>
-            <span class="star text-xl">★</span>
-            <span class="star text-xl">★</span>
-            <span class="star text-xl">★</span>
-            <span class="star text-xl">★</span>
-          </div>
-          <p class="text-sm text-text-sub leading-relaxed flex-1">
-            「カウンセリングがとても丁寧で、悩みをしっかり聞いてもらえました。カラーとトリートメントを組み合わせてもらったら、今まで諦めていたカラーが楽しめるように。リピート決定です！」
-          </p>
-          <div class="mt-5 pt-4 border-t border-accent-light/30 flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center text-accent font-bold text-sm flex-shrink-0">A</div>
-            <div>
-              <p class="text-xs font-bold text-text-main">A.N さん</p>
-              <p class="text-xs text-text-sub">35代・フリーランス</p>
-            </div>
-          </div>
-        </div>
-
+        <p class="collection-name">petal earrings</p>
       </div>
+      <div class="collection-item fade-in fade-in-delay-3">
+        <div class="collection-img-wrap">
+          <img src="https://picsum.photos/400/520?random=7" alt="lace bouquet brooch" loading="lazy" />
+        </div>
+        <p class="collection-name">lace bouquet brooch</p>
+      </div>
+      <div class="collection-item fade-in fade-in-delay-4">
+        <div class="collection-img-wrap">
+          <img src="https://picsum.photos/400/460?random=8" alt="rose motif necklace" loading="lazy" />
+        </div>
+        <p class="collection-name">rose motif necklace</p>
+      </div>
+      <div class="collection-item fade-in fade-in-delay-1">
+        <div class="collection-img-wrap">
+          <img src="https://picsum.photos/400/500?random=9" alt="daisy hair clip" loading="lazy" />
+        </div>
+        <p class="collection-name">daisy hair clip</p>
+      </div>
+      <div class="collection-item fade-in fade-in-delay-2">
+        <div class="collection-img-wrap">
+          <img src="https://picsum.photos/400/540?random=10" alt="lace pearl bracelet" loading="lazy" />
+        </div>
+        <p class="collection-name">lace pearl bracelet</p>
+      </div>
+      <div class="collection-item fade-in fade-in-delay-3">
+        <div class="collection-img-wrap">
+          <img src="https://picsum.photos/400/490?random=11" alt="cherry blossom ring" loading="lazy" />
+        </div>
+        <p class="collection-name">cherry blossom ring</p>
+      </div>
+      <div class="collection-item fade-in fade-in-delay-4">
+        <div class="collection-img-wrap">
+          <img src="https://picsum.photos/400/510?random=12" alt="white lace choker" loading="lazy" />
+        </div>
+        <p class="collection-name">white lace choker</p>
+      </div>
+    </div>
+    <div class="collection-footer fade-in">
+      <a href="https://minne.com/@cappuccino14" target="_blank" rel="noopener" class="btn">
+        <span>もっと見る → minne</span>
+        <div class="petals">
+          <svg class="petal" viewBox="0 0 6 6"><ellipse cx="3" cy="3" rx="2" ry="2.8" fill="#fff" opacity="0.8"/></svg>
+          <svg class="petal" viewBox="0 0 6 6"><ellipse cx="3" cy="3" rx="2" ry="2.8" fill="#fff" opacity="0.8"/></svg>
+          <svg class="petal" viewBox="0 0 6 6"><ellipse cx="3" cy="3" rx="2" ry="2.8" fill="#fff" opacity="0.8"/></svg>
+          <svg class="petal" viewBox="0 0 6 6"><ellipse cx="3" cy="3" rx="2" ry="2.8" fill="#fff" opacity="0.8"/></svg>
+          <svg class="petal" viewBox="0 0 6 6"><ellipse cx="3" cy="3" rx="2" ry="2.8" fill="#fff" opacity="0.8"/></svg>
+          <svg class="petal" viewBox="0 0 6 6"><ellipse cx="3" cy="3" rx="2" ry="2.8" fill="#fff" opacity="0.8"/></svg>
+        </div>
+      </a>
     </div>
   </section>
 
-
-  <!-- ===================== 6. スタイリスト紹介 ===================== -->
-  <section id="stylist" class="py-20 md:py-28 bg-white">
-    <div class="max-w-5xl mx-auto px-4">
-      <div class="text-center mb-14 fade-in">
-        <p class="text-xs tracking-[0.3em] text-accent mb-2 uppercase">Stylist</p>
-        <h2 class="text-2xl md:text-3xl font-bold text-text-main section-title">
-          スタイリスト紹介
-        </h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-
-        <!-- スタイリスト1 -->
-        <div class="fade-in flex flex-col sm:flex-row gap-6 items-start">
-          <img
-            src="https://placehold.co/200x240/e8ddd4/8b7355?text=Stylist"
-            alt="オーナースタイリスト 山田 彩子"
-            class="w-32 h-40 sm:w-40 sm:h-48 object-cover rounded-xl shadow-md flex-shrink-0 mx-auto sm:mx-0"
-          />
-          <div>
-            <p class="text-xs tracking-widest text-accent mb-1 uppercase">Owner Stylist</p>
-            <h3 class="text-xl font-bold text-text-main mb-2">山田 彩子</h3>
-            <div class="flex flex-wrap gap-2 mb-3">
-              <span class="text-xs bg-accent/10 text-accent px-2 py-0.5 rounded-full">髪質改善</span>
-              <span class="text-xs bg-accent/10 text-accent px-2 py-0.5 rounded-full">カラーリング</span>
-              <span class="text-xs bg-accent/10 text-accent px-2 py-0.5 rounded-full">カウンセリング</span>
-            </div>
-            <p class="text-sm text-text-sub leading-relaxed">
-              都内有名サロンで15年のキャリアを積んだ後、独立してBLOOMをオープン。「一人ひとりの髪と向き合う」をモットーに、髪質改善のスペシャリストとして活動。日本ヘアサロン協会認定技術者。
-            </p>
-          </div>
-        </div>
-
-        <!-- スタイリスト2 -->
-        <div class="fade-in flex flex-col sm:flex-row gap-6 items-start">
-          <img
-            src="https://placehold.co/200x240/ddd4cc/8b7355?text=Stylist"
-            alt="スタイリスト 鈴木 まゆ"
-            class="w-32 h-40 sm:w-40 sm:h-48 object-cover rounded-xl shadow-md flex-shrink-0 mx-auto sm:mx-0"
-          />
-          <div>
-            <p class="text-xs tracking-widest text-accent mb-1 uppercase">Stylist</p>
-            <h3 class="text-xl font-bold text-text-main mb-2">鈴木 まゆ</h3>
-            <div class="flex flex-wrap gap-2 mb-3">
-              <span class="text-xs bg-accent/10 text-accent px-2 py-0.5 rounded-full">ヘッドスパ</span>
-              <span class="text-xs bg-accent/10 text-accent px-2 py-0.5 rounded-full">スタイリング</span>
-              <span class="text-xs bg-accent/10 text-accent px-2 py-0.5 rounded-full">白髪染め</span>
-            </div>
-            <p class="text-sm text-text-sub leading-relaxed">
-              美容専門学校卒業後、渋谷エリアのサロンで10年修行。ヘッドスパの資格取得後はリラクゼーションと美容を融合したアプローチを得意とする。お客様一人ひとりのライフスタイルに寄り添うスタイル提案が好評。
-            </p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ===================== 7. 店舗情報・アクセス ===================== -->
-  <section id="access" class="py-20 md:py-28 bg-base">
-    <div class="max-w-5xl mx-auto px-4">
-      <div class="text-center mb-14 fade-in">
-        <p class="text-xs tracking-[0.3em] text-accent mb-2 uppercase">Access</p>
-        <h2 class="text-2xl md:text-3xl font-bold text-text-main section-title">
-          店舗情報・アクセス
-        </h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-
-        <!-- 店舗情報 -->
-        <div class="fade-in bg-white rounded-2xl p-8 shadow-sm">
-          <h3 class="text-lg font-bold text-text-main mb-6 pb-3 border-b border-accent-light/30">店舗情報</h3>
-          <dl class="space-y-4 text-sm">
-            <div class="flex gap-4">
-              <dt class="w-20 flex-shrink-0 text-accent font-bold">店名</dt>
-              <dd class="text-text-main">Hair Salon BLOOM</dd>
-            </div>
-            <div class="flex gap-4">
-              <dt class="w-20 flex-shrink-0 text-accent font-bold">住所</dt>
-              <dd class="text-text-main">〒150-0002<br/>東京都渋谷区渋谷1丁目○○番地<br/>○○ビル 3F</dd>
-            </div>
-            <div class="flex gap-4">
-              <dt class="w-20 flex-shrink-0 text-accent font-bold">アクセス</dt>
-              <dd class="text-text-main">渋谷駅 B5出口より徒歩3分</dd>
-            </div>
-            <div class="flex gap-4">
-              <dt class="w-20 flex-shrink-0 text-accent font-bold">電話</dt>
-              <dd><a href="tel:0312345678" class="text-accent font-bold hover:underline">03-1234-5678</a></dd>
-            </div>
-            <div class="flex gap-4">
-              <dt class="w-20 flex-shrink-0 text-accent font-bold">営業時間</dt>
-              <dd class="text-text-main">
-                平日：10:00 〜 20:00<br/>
-                土日祝：9:00 〜 19:00
-              </dd>
-            </div>
-            <div class="flex gap-4">
-              <dt class="w-20 flex-shrink-0 text-accent font-bold">定休日</dt>
-              <dd class="text-text-main">毎週火曜日・第3月曜日</dd>
-            </div>
-            <div class="flex gap-4">
-              <dt class="w-20 flex-shrink-0 text-accent font-bold">予約</dt>
-              <dd class="text-text-main">完全予約制（当日予約可）</dd>
-            </div>
-          </dl>
-        </div>
-
-        <!-- 地図エリア -->
-        <div class="fade-in flex flex-col gap-4">
-          <!-- 地図プレースホルダー -->
-          <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-accent-light/20">
-            <img
-              src="https://placehold.co/600x360/e8e0d8/8b7355?text=MAP+%7C+渋谷駅徒歩3分"
-              alt="地図 渋谷駅徒歩3分"
-              class="w-full object-cover aspect-[5/3]"
-            />
-            <div class="p-4 text-center">
-              <p class="text-xs text-text-sub">渋谷駅 B5出口より徒歩3分</p>
-              <a
-                href="https://maps.google.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-block mt-2 text-xs text-accent hover:underline font-bold"
-              >
-                Google マップで見る →
-              </a>
-            </div>
-          </div>
-
-          <!-- 最寄り駅 -->
-          <div class="bg-white rounded-2xl p-5 shadow-sm text-sm">
-            <h4 class="font-bold text-text-main mb-3">最寄り駅</h4>
-            <ul class="space-y-2 text-text-sub">
-              <li class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-accent flex-shrink-0"></span>
-                渋谷駅（JR各線・東急各線・東京メトロ）徒歩3分
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-accent-light flex-shrink-0"></span>
-                表参道駅（東京メトロ）徒歩10分
-              </li>
-            </ul>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ===================== 8. ご予約（Calendly） ===================== -->
-  <section id="booking" class="py-20 md:py-28 bg-white">
-    <div class="max-w-4xl mx-auto px-4">
-
-      <!-- セクションヘッダー -->
-      <div class="text-center mb-10 fade-in">
-        <p class="text-xs tracking-[0.3em] text-accent mb-2 uppercase">Reservation</p>
-        <h2 class="text-2xl md:text-3xl font-bold text-text-main section-title">
-          ご予約はこちら
-        </h2>
-        <!-- 24時間コピー -->
-        <div class="mt-8 inline-flex items-center gap-2 bg-accent/8 border border-accent/20 rounded-full px-5 py-2.5">
-          <svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
-          <span class="text-sm text-accent font-bold">24時間いつでもオンライン予約できます</span>
-        </div>
-        <p class="mt-3 text-sm text-text-sub">
-          ご希望の日時を選択してください。確認メールが自動で届きます。
+  <!-- ============================
+       CONCEPT
+  ============================ -->
+  <section id="concept" style="padding:0;">
+    <div class="concept-inner">
+      <div class="concept-text fade-in">
+        <span class="section-label">Brand Philosophy</span>
+        <blockquote class="concept-quote">
+          "<span>Delicate.</span><br>Handcrafted.<br><span>Yours.</span>"
+        </blockquote>
+        <p class="concept-desc">
+          糸を手繰り、花を編む。<br>
+          その一瞬一瞬に、想いと祈りを込めて。<br>
+          cappuccino144の作品は、<br>
+          あなたの毎日に寄り添う小さな芸術品です。
         </p>
       </div>
-
-      <!-- Calendly インラインウィジェット -->
-      <div class="calendly-wrapper fade-in mb-10">
-        <!-- ローディング中の表示 -->
-        <div class="calendly-fallback" id="calendlyLoading">
-          <div class="text-center py-10">
-            <svg class="w-8 h-8 text-accent-light mx-auto mb-3 animate-spin" fill="none" viewBox="0 0 24 24">
-              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-            </svg>
-            <p class="text-text-sub text-sm">カレンダーを読み込み中...</p>
-          </div>
-        </div>
-        <div
-          class="calendly-inline-widget"
-          data-url="https://calendly.com/example/30min?hide_gdpr_banner=1&primary_color=8b7355"
-          style="min-width:320px;height:700px;"
-        ></div>
+      <div class="concept-image fade-in fade-in-delay-2">
+        <img src="Picture/brand_philosophy.jpg" alt="ブランドコンセプトイメージ" loading="lazy" />
       </div>
-
-      <!-- 区切り線 -->
-      <div class="divider-or text-xs text-text-sub fade-in mb-8">
-        またはお電話・LINEでも承ります
-      </div>
-
-      <!-- 代替 CTA ボタン -->
-      <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in">
-        <!-- 電話 -->
-        <a
-          href="tel:0312345678"
-          class="btn-primary inline-flex items-center justify-center gap-3 px-7 py-4 rounded-full text-sm font-bold shadow-md"
-        >
-          <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
-          </svg>
-          <span>
-            <span class="block text-xs font-normal opacity-75">お電話でのご予約</span>
-            03-1234-5678
-          </span>
-        </a>
-
-        <!-- LINE -->
-        <a
-          href="https://line.me/ti/p/xxxxxxxxxx"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-line inline-flex items-center justify-center gap-3 px-7 py-4 rounded-full text-sm font-bold shadow-md"
-        >
-          <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
-          </svg>
-          <span>
-            <span class="block text-xs font-normal opacity-80">LINEで予約・相談</span>
-            LINE予約はこちら
-          </span>
-        </a>
-      </div>
-
-      <!-- 営業時間 -->
-      <p class="mt-6 text-xs text-text-sub text-center">
-        電話受付：平日 10:00〜20:00 ／ 土日祝 9:00〜19:00　定休：火曜・第3月曜
-      </p>
-
     </div>
   </section>
 
-
-  <!-- ===================== FOOTER ===================== -->
-  <footer class="bg-text-main py-10">
-    <div class="max-w-5xl mx-auto px-4 text-center">
-      <p class="text-lg font-bold tracking-widest text-white mb-1">BLOOM</p>
-      <p class="text-xs tracking-[0.2em] text-white/40 mb-6">HAIR SALON</p>
-      <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-white/50 mb-6">
-        <a href="#troubles" class="hover:text-white/80 transition-colors">お悩み</a>
-        <a href="#reasons"  class="hover:text-white/80 transition-colors">選ばれる理由</a>
-        <a href="#menu"     class="hover:text-white/80 transition-colors">メニュー</a>
-        <a href="#voice"    class="hover:text-white/80 transition-colors">お客様の声</a>
-        <a href="#stylist"  class="hover:text-white/80 transition-colors">スタイリスト</a>
-        <a href="#access"   class="hover:text-white/80 transition-colors">アクセス</a>
-        <a href="#booking"  class="hover:text-white/80 transition-colors">ご予約</a>
-      </nav>
-      <p class="text-xs text-white/30">
-        〒150-0002 東京都渋谷区渋谷1丁目○○番地 ○○ビル 3F<br/>
-        ☎ 03-1234-5678
-      </p>
-      <p class="mt-6 text-xs text-white/20">© 2024 Hair Salon BLOOM. All Rights Reserved.</p>
+  <!-- ============================
+       INSTAGRAM
+  ============================ -->
+  <section id="instagram" class="lace-bg">
+    <div class="instagram-header fade-in">
+      <span class="section-label">Follow Us</span>
+      <h2 class="instagram-handle">@cappuccino144</h2>
     </div>
+    <div class="instagram-grid">
+      <a href="https://www.instagram.com/cappuccino144" target="_blank" rel="noopener" class="ig-item fade-in fade-in-delay-1">
+        <img src="https://picsum.photos/400/400?random=14" alt="Instagram投稿1" loading="lazy" />
+        <div class="ig-overlay">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#fff" stroke="none"/></svg>
+        </div>
+      </a>
+      <a href="https://www.instagram.com/cappuccino144" target="_blank" rel="noopener" class="ig-item fade-in fade-in-delay-2">
+        <img src="https://picsum.photos/400/400?random=15" alt="Instagram投稿2" loading="lazy" />
+        <div class="ig-overlay">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#fff" stroke="none"/></svg>
+        </div>
+      </a>
+      <a href="https://www.instagram.com/cappuccino144" target="_blank" rel="noopener" class="ig-item fade-in fade-in-delay-3">
+        <img src="https://picsum.photos/400/400?random=16" alt="Instagram投稿3" loading="lazy" />
+        <div class="ig-overlay">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#fff" stroke="none"/></svg>
+        </div>
+      </a>
+      <a href="https://www.instagram.com/cappuccino144" target="_blank" rel="noopener" class="ig-item fade-in fade-in-delay-1">
+        <img src="https://picsum.photos/400/400?random=17" alt="Instagram投稿4" loading="lazy" />
+        <div class="ig-overlay">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#fff" stroke="none"/></svg>
+        </div>
+      </a>
+      <a href="https://www.instagram.com/cappuccino144" target="_blank" rel="noopener" class="ig-item fade-in fade-in-delay-2">
+        <img src="https://picsum.photos/400/400?random=18" alt="Instagram投稿5" loading="lazy" />
+        <div class="ig-overlay">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#fff" stroke="none"/></svg>
+        </div>
+      </a>
+      <a href="https://www.instagram.com/cappuccino144" target="_blank" rel="noopener" class="ig-item fade-in fade-in-delay-3">
+        <img src="https://picsum.photos/400/400?random=19" alt="Instagram投稿6" loading="lazy" />
+        <div class="ig-overlay">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#fff" stroke="none"/></svg>
+        </div>
+      </a>
+    </div>
+    <div class="instagram-footer fade-in">
+      <a href="https://www.instagram.com/cappuccino144" target="_blank" rel="noopener" class="btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>Instagramでフォローする</span>
+        <div class="petals">
+          <svg class="petal" viewBox="0 0 6 6"><ellipse cx="3" cy="3" rx="2" ry="2.8" fill="#fff" opacity="0.8"/></svg>
+          <svg class="petal" viewBox="0 0 6 6"><ellipse cx="3" cy="3" rx="2" ry="2.8" fill="#fff" opacity="0.8"/></svg>
+          <svg class="petal" viewBox="0 0 6 6"><ellipse cx="3" cy="3" rx="2" ry="2.8" fill="#fff" opacity="0.8"/></svg>
+          <svg class="petal" viewBox="0 0 6 6"><ellipse cx="3" cy="3" rx="2" ry="2.8" fill="#fff" opacity="0.8"/></svg>
+          <svg class="petal" viewBox="0 0 6 6"><ellipse cx="3" cy="3" rx="2" ry="2.8" fill="#fff" opacity="0.8"/></svg>
+          <svg class="petal" viewBox="0 0 6 6"><ellipse cx="3" cy="3" rx="2" ry="2.8" fill="#fff" opacity="0.8"/></svg>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================
+       CONTACT
+  ============================ -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="contact-header fade-in">
+        <span class="section-label">Get in Touch</span>
+        <h2 class="section-title">Contact</h2>
+        <p class="contact-note">
+          オーダーメイドのご相談・作品についてのお問い合わせはこちらから
+        </p>
+      </div>
+      <form class="contact-form fade-in fade-in-delay-1" action="#" method="post">
+        <div class="form-group">
+          <label for="name">お名前 <span>必須</span></label>
+          <input type="text" id="name" name="name" placeholder="山田 花子" required />
+        </div>
+        <div class="form-group">
+          <label for="email">メールアドレス <span>必須</span></label>
+          <input type="email" id="email" name="email" placeholder="example@email.com" required />
+        </div>
+        <div class="form-group">
+          <label for="message">お問い合わせ内容 <span>必須</span></label>
+          <textarea id="message" name="message" placeholder="作品について、オーダーメイドのご相談など、お気軽にどうぞ。" required></textarea>
+        </div>
+        <div class="form-submit">
+          <button type="submit" class="btn-submit">
+            <span>送信する</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============================
+       FOOTER
+  ============================ -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">cappuccino144</div>
+        <div class="footer-logo-sub">Handmade Accessories</div>
+      </div>
+      <nav class="footer-nav">
+        <a href="#about">About</a>
+        <a href="#collection">Collection</a>
+        <a href="#concept">Concept</a>
+        <a href="#instagram">Instagram</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="footer-right">
+        <div class="footer-sns">
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/cappuccino144" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <!-- minne (custom "m" icon) -->
+          <a href="https://minne.com/@cappuccino14" target="_blank" rel="noopener" aria-label="minne">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 17V8l4 5 4-5 4 5V8"/><path d="M20 17V8"/></svg>
+          </a>
+        </div>
+        <div class="footer-copy">© 2024 cappuccino144 All rights reserved.</div>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
   </footer>
 
-
-  <!-- ===================== JS ===================== -->
   <script>
-    // モバイルメニュートグル
-    const menuBtn = document.getElementById('menuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    menuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
+    // ============================
+    // Custom Cursor
+    // ============================
+    const cursor = document.getElementById('cursor');
+    const cursorDot = document.getElementById('cursor-dot');
+
+    let mouseX = 0, mouseY = 0;
+    let cursorX = 0, cursorY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursorDot.style.left = mouseX + 'px';
+      cursorDot.style.top  = mouseY + 'px';
     });
 
-    // モバイルメニューのリンクをクリックしたら閉じる
-    mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    function animateCursor() {
+      cursorX += (mouseX - cursorX) * 0.12;
+      cursorY += (mouseY - cursorY) * 0.12;
+      cursor.style.left = cursorX + 'px';
+      cursor.style.top  = cursorY + 'px';
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    // Scale cursor on hoverable elements
+    document.querySelectorAll('a, button, input, textarea, .collection-item, .ig-item').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.transform = 'translate(-50%,-50%) scale(1.5)';
+        cursor.style.opacity   = '0.7';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+        cursor.style.opacity   = '1';
+      });
     });
 
-    // スクロールアニメーション
+    // ============================
+    // Sticky Header
+    // ============================
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // ============================
+    // Mobile Nav Toggle
+    // ============================
+    const navToggle = document.getElementById('navToggle');
+    const nav       = document.getElementById('nav');
+
+    navToggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      navToggle.classList.toggle('open', isOpen);
+      navToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    nav.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        nav.classList.remove('open');
+        navToggle.classList.remove('open');
+      });
+    });
+
+    // ============================
+    // Intersection Observer — fade-in
+    // ============================
     const fadeEls = document.querySelectorAll('.fade-in');
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -864,35 +1391,16 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
     fadeEls.forEach(el => observer.observe(el));
+
+    // ============================
+    // Floating petals timing reset
+    // ============================
+    document.querySelectorAll('.float-petal').forEach(el => {
+      el.style.animationPlayState = 'running';
+    });
   </script>
-
-  <!-- Calendly ウィジェット読み込み -->
-  <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
-
-  <script>
-    // Calendly ローディング表示の制御
-    (function () {
-      const loading = document.getElementById('calendlyLoading');
-      if (!loading) return;
-
-      // Calendlyが初期化されたらローディング表示を非表示にする
-      window.addEventListener('message', function (e) {
-        if (e.origin === 'https://calendly.com' && e.data && e.data.event) {
-          if (e.data.event.indexOf('calendly') === 0) {
-            loading.style.display = 'none';
-          }
-        }
-      });
-
-      // フォールバック：5秒後にスピナーを非表示
-      setTimeout(function () {
-        loading.style.display = 'none';
-      }, 5000);
-    })();
-  </script>
-
 </body>
 </html>
